@@ -8,7 +8,9 @@ from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = BACKEND_DIR.parent
 ENV_FILE = BACKEND_DIR / ".env"
+DEFAULT_MODEL_PATH = PROJECT_ROOT / "models" / "kisanai_efficientnet_b0_experiment_c.pth"
 
 
 class Settings(BaseSettings):
@@ -46,6 +48,84 @@ class Settings(BaseSettings):
         ],
         description="Origins permitted by CORS middleware.",
     )
+
+    # EfficientNet-B0 Experiment C inference configuration.
+    MODEL_PATH: Path = Field(
+        default=DEFAULT_MODEL_PATH,
+        description="Filesystem path to the trained EfficientNet-B0 checkpoint.",
+    )
+    MODEL_ARCHITECTURE: str = Field(
+        default="EfficientNet-B0",
+        description="Human-readable model architecture label.",
+    )
+    MODEL_EXPERIMENT: str = Field(
+        default="Experiment C",
+        description="Training experiment identifier for the loaded checkpoint.",
+    )
+    MODEL_IMAGE_SIZE: int = Field(
+        default=224,
+        ge=1,
+        description="Square input image resolution expected by the model.",
+    )
+    MODEL_NUM_CLASSES: int = Field(
+        default=10,
+        ge=1,
+        description="Expected number of output disease classes.",
+    )
+    MODEL_DEVICE: str = Field(
+        default="auto",
+        description="Inference device selection: 'auto', 'cuda', or 'cpu'.",
+    )
+    TOP_K_PREDICTIONS: int = Field(
+        default=3,
+        ge=1,
+        le=10,
+        description="Number of top class predictions to include in responses.",
+    )
+    MAX_UPLOAD_SIZE_MB: int = Field(
+        default=10,
+        ge=1,
+        description="Maximum accepted image upload size in megabytes.",
+    )
+    MIN_IMAGE_DIMENSION: int = Field(
+        default=16,
+        ge=1,
+        description="Minimum accepted image width and height in pixels.",
+    )
+    MAX_IMAGE_DIMENSION: int = Field(
+        default=8192,
+        ge=16,
+        description="Maximum accepted image width and height in pixels.",
+    )
+    ALLOWED_IMAGE_CONTENT_TYPES: List[str] = Field(
+        default_factory=lambda: [
+            "image/jpeg",
+            "image/jpg",
+            "image/png",
+            "image/webp",
+            "image/bmp",
+        ],
+        description="Permitted MIME content types for leaf image uploads.",
+    )
+    ALLOWED_IMAGE_EXTENSIONS: List[str] = Field(
+        default_factory=lambda: [".jpg", ".jpeg", ".png", ".webp", ".bmp"],
+        description="Permitted filename extensions for leaf image uploads.",
+    )
+    ALLOWED_IMAGE_FORMATS: List[str] = Field(
+        default_factory=lambda: ["JPEG", "PNG", "WEBP", "BMP"],
+        description="Permitted decoded Pillow image formats.",
+    )
+
+    @property
+    def max_upload_size_bytes(self) -> int:
+        """Return the maximum upload size in bytes."""
+        return self.MAX_UPLOAD_SIZE_MB * 1024 * 1024
+
+    def resolved_model_path(self) -> Path:
+        """Resolve MODEL_PATH relative to the project root when not absolute."""
+        if self.MODEL_PATH.is_absolute():
+            return self.MODEL_PATH
+        return (PROJECT_ROOT / self.MODEL_PATH).resolve()
 
 
 @lru_cache

@@ -1,3 +1,4 @@
+--extra-index-url https://download.pytorch.org/whl/cu130
 fastapi==0.168.4
 uvicorn[standard]==0.58.0
 pydantic==2.14.4
@@ -8,5 +9,7 @@ numpy==2.5.5
 pandas==3.1.2
 pillow==13.0.0
 opencv-python-headless==5.1.0.95
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
 pytest==9.2.0
 httpx==0.29.0
