@@ -6,171 +6,507 @@
       "class_name": "Tomato___Bacterial_spot",
       "disease_name": "Bacterial Spot",
       "category": "bacterial",
-      "causal_agent": null,
-      "short_description": "",
-      "visible_symptoms": [],
-      "causes_and_contributing_conditions": [],
-      "environmental_factors": [],
-      "similar_diseases": [],
-      "prevention_and_cultural_management": [],
-      "safe_immediate_actions": [],
-      "when_to_consult_expert": [],
-      "source_refs": [],
-      "review_status": "draft",
-      "evidence_notes": "Draft placeholder only. Populate strictly after ingesting and verifying specific primary documents from ICAR-IIHR, Cornell Vegetables, or CABI PlantwisePlus.",
-      "disclaimer": "This entry is a draft awaiting primary-source verification. Image predictions and softmax scores are not guaranteed diagnoses; consult an agricultural expert or KVK before treatment."
+      "causal_agent": "Xanthomonas axonopodis pv. vesicatoria / X. campestris pv. vesicatoria (synonymy varies across inspected Indian sources)",
+      "short_description": "Bacterial disease affecting tomato leaves and green fruits, causing water-soaked spots that turn dark brown and scabby.",
+      "visible_symptoms": [
+        "Small, brown, water-soaked, circular spots surrounded by a yellowish halo on leaves.",
+        "Infection on older leaflets can cause serious defoliation.",
+        "Small, water-soaked spots on green fruit that enlarge and develop irregular, light brown, slightly sunken, rough, scabby centers."
+      ],
+      "causes_and_contributing_conditions": [
+        "Survives on infected plant debris, alternate hosts such as Solanum nigrum, volunteer tomato plants, and contaminated seed surfaces.",
+        "Transmitted locally through rain splash."
+      ],
+      "environmental_factors": [
+        "Moist weather and splattering rains (heavy rainstorms often precede outbreaks).",
+        "High humidity or persistent dew."
+      ],
+      "similar_diseases": [
+        {
+          "class_name": "Tomato___Target_Spot",
+          "distinguishing_symptoms": "Early target spot lesions start as pinpoint dark brown leaf spots resembling bacterial spot, before enlarging into light brown-to-gray centers with concentric rings."
+        }
+      ],
+      "prevention_and_cultural_management": [
+        "Use healthy, disease-free certified seeds.",
+        "Remove and destroy infected crop debris, volunteer tomato plants, and alternate weed hosts.",
+        "Consult nearest KVK, SAU, or ICAR institute regarding resistant or tolerant varieties."
+      ],
+      "safe_immediate_actions": [
+        "Isolate or carefully remove heavily affected lower leaves and plant debris rather than leaving them in the field.",
+        "Inspect green fruit and adjacent plants after rainy spells for spread."
+      ],
+      "when_to_consult_expert": [
+        "When leaf spots spread rapidly after heavy rain or start causing defoliation and fruit scabbing.",
+        "Before applying any chemical or antibiotic bactericide (confirm current Indian registration and label claims with a KVK/agricultural officer)."
+      ],
+      "source_refs": [
+        {
+          "source_id": "niphm_aesa_ipm_tomato_2014",
+          "section_or_page": "pages 14, 27, 31, 51 (Bacterial leaf spot)",
+          "publication_date": "2014-01",
+          "retrieval_date": "2026-12-25"
+        },
+        {
+          "source_id": "tnau_tomato_bacterial_leaf_spot_web",
+          "section_or_page": "Field Diagnostic Symptoms, Survival, IDM",
+          "publication_date": "2023-06",
+          "retrieval_date": "2026-12-25"
+        }
+      ],
+      "review_status": "partially_verified",
+      "evidence_notes": "Partially verified using NIPHM (2014) and TNAU (Jun 2023). Note: Chemical/antibiotic entries in both sources (e.g., Streptocycline) are intentionally excluded as farmer advice pending current Indian CIB&RC regulatory and label-claim verification. Ripe fruit is noted as less/not susceptible in NIPHM p. 51.",
+      "disclaimer": "Model predictions and softmax scores are not confirmed diagnoses. Evidence here is partially verified from cited institutional sources; consult an agricultural expert or KVK before chemical or major field interventions."
     },
     {
       "class_index": 1,
       "class_name": "Tomato___Early_blight",
       "disease_name": "Early Blight",
       "category": "fungal",
-      "causal_agent": null,
-      "short_description": "",
-      "visible_symptoms": [],
-      "causes_and_contributing_conditions": [],
-      "environmental_factors": [],
-      "similar_diseases": [],
-      "prevention_and_cultural_management": [],
-      "safe_immediate_actions": [],
-      "when_to_consult_expert": [],
-      "source_refs": [],
-      "review_status": "draft",
-      "evidence_notes": "Draft placeholder only. Populate strictly after ingesting and verifying specific primary documents from ICAR-IIHR, ICAR-IIVR, TNAU, or Cornell Vegetables.",
-      "disclaimer": "This entry is a draft awaiting primary-source verification. Image predictions and softmax scores are not guaranteed diagnoses; consult an agricultural expert or KVK before treatment."
+      "causal_agent": "Alternaria solani",
+      "short_description": "Common fungal foliar disease of tomato that produces dark spots with characteristic concentric bull's-eye rings on leaves, stems, and fruits.",
+      "visible_symptoms": [
+        "Small black or brown spots, mostly starting on older foliage, that enlarge with concentric rings in a bull's-eye pattern.",
+        "Yellowing (chlorosis) of leaf tissue surrounding the spots.",
+        "Stem lesions resembling leaf spots that can girdle the plant near the soil line.",
+        "Fruit infections, often near the calyx or stem attachment, showing dark brown concentric rings."
+      ],
+      "causes_and_contributing_conditions": [
+        "Survives in infected plant debris in or on soil and can be seed-borne.",
+        "Spores spread by rain, water splash, wind, insects, animals, people, and machinery."
+      ],
+      "environmental_factors": [
+        "Warm, humid weather (24-29 C noted by TNAU), rainy and wet conditions, and high soil moisture creating canopy humidity."
+      ],
+      "similar_diseases": [
+        {
+          "class_name": "Tomato___Target_Spot",
+          "distinguishing_symptoms": "Enlarging target spot lesions can resemble early blight concentric rings; target spot frequently initiates inside dense inner canopies and causes X/star-shaped cracking on fruit."
+        },
+        {
+          "class_name": "Tomato___Septoria_leaf_spot",
+          "distinguishing_symptoms": "Septoria spots are typically small and round-to-irregular with gray centers and dark margins, containing pycnidia rather than bull's-eye concentric rings."
+        }
+      ],
+      "prevention_and_cultural_management": [
+        "Remove and destroy infected crop debris, weeds, and volunteer tomato plants.",
+        "Practice crop rotation with non-solanaceous crops and change nursery bed locations each season.",
+        "Use healthy, disease-free seeds and maintain balanced nutrition.",
+        "Consult nearest KVK, SAU, or ICAR institute for tolerant or resistant varieties."
+      ],
+      "safe_immediate_actions": [
+        "Check older lower leaves and stem bases for concentric ring lesions.",
+        "Avoid handling wet plants unnecessarily to limit spore spread."
+      ],
+      "when_to_consult_expert": [
+        "When spots spread rapidly upward into the canopy, girdle stems near the soil line, or affect developing fruit.",
+        "Before applying any fungicide (confirm current Indian registration and safe pre-harvest interval with a KVK/agricultural officer)."
+      ],
+      "source_refs": [
+        {
+          "source_id": "niphm_aesa_ipm_tomato_2014",
+          "section_or_page": "pages 14, 27, 29, 50 (Early blight)",
+          "publication_date": "2014-01",
+          "retrieval_date": "2026-12-25"
+        },
+        {
+          "source_id": "tnau_horticultural_diseases_pdf",
+          "section_or_page": "page 23 (Diseases of Tomato - Early blight)",
+          "publication_date": null,
+          "retrieval_date": "2026-12-25"
+        },
+        {
+          "source_id": "tnau_tomato_early_blight_web",
+          "section_or_page": "Field Diagnostic Symptoms, Survival, IDM",
+          "publication_date": "2023-06",
+          "retrieval_date": "2026-12-25"
+        }
+      ],
+      "review_status": "partially_verified",
+      "evidence_notes": "Partially verified across NIPHM (2014), TNAU PDF (p. 23), and TNAU web (Jun 2023). Note: NIPHM p. 50 contains a source typo referring to 'late blight fungus' inside the Early blight section; excluded from summary. Legacy chemical lists are excluded pending current Indian CIB&RC verification.",
+      "disclaimer": "Model predictions and softmax scores are not confirmed diagnoses. Evidence here is partially verified from cited institutional sources; consult an agricultural expert or KVK before chemical or major field interventions."
     },
     {
       "class_index": 2,
       "class_name": "Tomato___Late_blight",
       "disease_name": "Late Blight",
       "category": "oomycete",
-      "causal_agent": null,
-      "short_description": "",
-      "visible_symptoms": [],
-      "causes_and_contributing_conditions": [],
-      "environmental_factors": [],
+      "causal_agent": "Phytophthora infestans (Mont.) de Bary",
+      "short_description": "Rapidly destructive oomycete disease affecting tomato leaves, stems, and fruits under cool, wet, and humid conditions.",
+      "visible_symptoms": [
+        "Water-soaked black or purplish-brown lesions on leaves and stems that expand rapidly and cause blighting/necrosis.",
+        "White sporulation (sporangia and sporangiophores) visible on leaves under humid conditions.",
+        "Dark brown or marbled lesions on fruits that can lead to shriveling or soft rot and disintegration."
+      ],
+      "causes_and_contributing_conditions": [
+        "Survives in infected plant debris.",
+        "Spreads primarily via wind-borne sporangia."
+      ],
+      "environmental_factors": [
+        "Cool nights, warm days, rainfed or irrigated conditions with frequent dew, mist, or fog.",
+        "Optimum temperature for sporulation noted by TNAU as 18-22 C."
+      ],
       "similar_diseases": [],
-      "prevention_and_cultural_management": [],
-      "safe_immediate_actions": [],
-      "when_to_consult_expert": [],
-      "source_refs": [],
-      "review_status": "draft",
-      "evidence_notes": "Draft placeholder only. Populate strictly after ingesting and verifying specific primary documents from ICAR-IIHR, ICAR-IIVR, TNAU, or Cornell Vegetables.",
-      "disclaimer": "This entry is a draft awaiting primary-source verification. Image predictions and softmax scores are not guaranteed diagnoses; consult an agricultural expert or KVK before treatment."
+      "prevention_and_cultural_management": [
+        "Ensure proper field drainage and avoid overhead irrigation to reduce leaf wetness.",
+        "Practice crop rotation with non-host crops.",
+        "Remove and destroy infected crop debris.",
+        "Consult nearest KVK, SAU, or ICAR institute for tolerant or resistant varieties."
+      ],
+      "safe_immediate_actions": [
+        "Scout fields closely during cool, rainy, foggy, or high-dew weather because lesions expand rapidly.",
+        "Separate and destroy severely blighted foliage/fruit away from healthy plots."
+      ],
+      "when_to_consult_expert": [
+        "Immediately upon suspecting water-soaked rapidly expanding leaf/stem lesions with white underside growth, as late blight can spread rapidly across a field.",
+        "Before selecting or applying any fungicide (confirm current Indian registration and label claim locally)."
+      ],
+      "source_refs": [
+        {
+          "source_id": "niphm_aesa_ipm_tomato_2014",
+          "section_or_page": "pages 14, 29 (Late blight listing and stage IPM)",
+          "publication_date": "2014-01",
+          "retrieval_date": "2026-12-25"
+        },
+        {
+          "source_id": "tnau_horticultural_diseases_pdf",
+          "section_or_page": "pages 23-24 (Diseases of Tomato - Late blight)",
+          "publication_date": null,
+          "retrieval_date": "2026-12-25"
+        },
+        {
+          "source_id": "tnau_tomato_late_blight_web",
+          "section_or_page": "Symptoms, Survival, Favourable conditions, IDM",
+          "publication_date": "2023-01",
+          "retrieval_date": "2026-12-25"
+        }
+      ],
+      "review_status": "partially_verified",
+      "evidence_notes": "Partially verified from TNAU PDF (pp. 23-24), TNAU web (Jan 2023), and NIPHM (2014) pest/stage tables. Note: TNAU web prints 'Sporangia formed when RH is < 90%' which warrants cross-checking against another primary reference (omitted here rather than repeating an unverified inequality). Chemical dosages are excluded pending current Indian verification.",
+      "disclaimer": "Model predictions and softmax scores are not confirmed diagnoses. Evidence here is partially verified from cited institutional sources; consult an agricultural expert or KVK before chemical or major field interventions."
     },
     {
       "class_index": 3,
       "class_name": "Tomato___Leaf_Mold",
       "disease_name": "Leaf Mold",
       "category": "fungal",
-      "causal_agent": null,
-      "short_description": "",
-      "visible_symptoms": [],
-      "causes_and_contributing_conditions": [],
-      "environmental_factors": [],
+      "causal_agent": "Passalora fulva (syn. Cladosporium fulvum; formerly Fulvia fulva)",
+      "short_description": "Foliar fungal disease of tomato that is especially problematic in greenhouses and high tunnels under elevated relative humidity.",
+      "visible_symptoms": [
+        "Oldest lower leaves are affected first.",
+        "Pale greenish-yellow spots (usually under 1/4 inch) with indefinite borders on the upper leaf surface.",
+        "Olive-green to brown velvety mold growth on the lower leaf surface directly below the spots.",
+        "Spots may merge and turn brown; leaves wither and die while often remaining attached. Blossoms may turn black and drop; stem-end fruit infections can become sunken, dry, and leathery."
+      ],
+      "causes_and_contributing_conditions": [
+        "Pathogen survives on and in tomato seed and as dark resting structures in infected plant debris; spores can survive above ground for 6 months to a year at room temperature.",
+        "Conidia enter through leaf stomata on the lower leaf surface."
+      ],
+      "environmental_factors": [
+        "Commonly more severe in greenhouses and high tunnels than open fields.",
+        "Relative humidity at or above 85% favors severe leaf mold epidemics (some disease can occur below 85%)."
+      ],
       "similar_diseases": [],
       "prevention_and_cultural_management": [],
-      "safe_immediate_actions": [],
-      "when_to_consult_expert": [],
-      "source_refs": [],
-      "review_status": "draft",
-      "evidence_notes": "Draft placeholder only. Populate strictly after ingesting and verifying specific primary documents from Cornell Vegetables or CABI PlantwisePlus and cross-checking Indian protected-cultivation guidance.",
-      "disclaimer": "This entry is a draft awaiting primary-source verification. Image predictions and softmax scores are not guaranteed diagnoses; consult an agricultural expert or KVK before treatment."
+      "safe_immediate_actions": [
+        "Check the undersides of yellow-spotted lower leaves for olive-green velvety mold.",
+        "In protected structures, monitor humidity and inspect airflow around lower foliage."
+      ],
+      "when_to_consult_expert": [
+        "When velvety olive-green growth spreads across lower foliage in a polyhouse, greenhouse, or high tunnel.",
+        "Consult local KVK/agricultural university for Indian protected-cultivation management and approved options."
+      ],
+      "source_refs": [
+        {
+          "source_id": "cornell_tomato_leaf_mold_web",
+          "section_or_page": "Introduction, Causal agent, Symptoms",
+          "publication_date": null,
+          "retrieval_date": "2026-12-25"
+        },
+        {
+          "source_id": "umn_tomato_leaf_mold_web",
+          "section_or_page": "How to tell tomato leaf mold from other issues, Biology",
+          "publication_date": null,
+          "retrieval_date": "2026-12-25"
+        }
+      ],
+      "review_status": "partially_verified",
+      "evidence_notes": "Partially verified using US extension factsheets (Cornell Vegetables & UMN Extension). Primary Indian institutional source (e.g., ICAR-IIHR protected cultivation guide) is NOT yet collected. Management recommendations section from both pages should be verified directly before populating prevention_and_cultural_management.",
+      "disclaimer": "Model predictions and softmax scores are not confirmed diagnoses. Evidence here is partially verified from international extension sources; consult an Indian KVK or agricultural expert for local management."
     },
     {
       "class_index": 4,
       "class_name": "Tomato___Septoria_leaf_spot",
       "disease_name": "Septoria Leaf Spot",
       "category": "fungal",
-      "causal_agent": null,
-      "short_description": "",
-      "visible_symptoms": [],
-      "causes_and_contributing_conditions": [],
-      "environmental_factors": [],
-      "similar_diseases": [],
-      "prevention_and_cultural_management": [],
-      "safe_immediate_actions": [],
-      "when_to_consult_expert": [],
-      "source_refs": [],
-      "review_status": "draft",
-      "evidence_notes": "Draft placeholder only. Populate strictly after ingesting and verifying specific primary documents from Cornell Vegetables or CABI PlantwisePlus.",
-      "disclaimer": "This entry is a draft awaiting primary-source verification. Image predictions and softmax scores are not guaranteed diagnoses; consult an agricultural expert or KVK before treatment."
+      "causal_agent": "Septoria lycopersici Speg.",
+      "short_description": "Fungal foliar disease causing numerous small, round-to-irregular leaf spots with gray centers and dark margins, progressing upward from lower leaves.",
+      "visible_symptoms": [
+        "Small, round to irregular spots with gray centers and dark brown margins on leaves, usually starting on lower leaves and moving upward.",
+        "Spots coalesce and cause blighting and complete defoliation of affected leaves.",
+        "Stems and flowers are sometimes attacked; fruits are rarely attacked."
+      ],
+      "causes_and_contributing_conditions": [
+        "Survives as mycelium or conidia in pycnidia on infected plant debris or solanaceous weeds.",
+        "Secondary spread occurs via conidia moved by rain splash, wind, and contact with hands or clothing of pickers."
+      ],
+      "environmental_factors": [
+        "High humidity or persistent dew (around 25 C noted by NIPHM) and moist weather with intermittent showers.",
+        "Less vigorous plants due to nutrient inadequacy or late-season stress are commonly affected."
+      ],
+      "similar_diseases": [
+        {
+          "class_name": "Tomato___Early_blight",
+          "distinguishing_symptoms": "Early blight develops larger bull's-eye concentric rings on leaves and fruits, whereas Septoria produces smaller gray-centered spots with dark borders and rarely attacks fruit."
+        }
+      ],
+      "prevention_and_cultural_management": [
+        "Remove and destroy affected plant parts and infected crop debris.",
+        "Maintain plant vigor through appropriate nutrition and avoid working in wet foliage.",
+        "Consult nearest KVK, SAU, or ICAR institute regarding tolerant varieties."
+      ],
+      "safe_immediate_actions": [
+        "Remove heavily spotted lower leaves safely and dispose of them away from healthy beds.",
+        "Wash hands and tools after working with infected plants during wet weather."
+      ],
+      "when_to_consult_expert": [
+        "When leaf spotting causes progressive defoliation or spreads into stems and blossoms.",
+        "Before applying any fungicide (confirm current Indian registration and label claim locally)."
+      ],
+      "source_refs": [
+        {
+          "source_id": "niphm_aesa_ipm_tomato_2014",
+          "section_or_page": "pages 29, 49 (Septoria leaf spot)",
+          "publication_date": "2014-01",
+          "retrieval_date": "2026-12-25"
+        },
+        {
+          "source_id": "tnau_horticultural_diseases_pdf",
+          "section_or_page": "page 21 (Leaf spots - Septoria lycopersici)",
+          "publication_date": null,
+          "retrieval_date": "2026-12-25"
+        },
+        {
+          "source_id": "tnau_tomato_septoria_leaf_spot_web",
+          "section_or_page": "Symptoms, Causal Organism, Survival, IDM",
+          "publication_date": "2023-06",
+          "retrieval_date": "2026-12-25"
+        }
+      ],
+      "review_status": "partially_verified",
+      "evidence_notes": "Partially verified using NIPHM (2014), TNAU PDF (p. 21), and TNAU web (Jun 2023). Note: TNAU PDF p. 21 groups multiple vegetable leaf spots (Cercospora/Septoria/Alternaria/Botrytis) together, so tomato-specific details rely primarily on NIPHM p. 49 and TNAU web page. Chemical dosages excluded.",
+      "disclaimer": "Model predictions and softmax scores are not confirmed diagnoses. Evidence here is partially verified from cited institutional sources; consult an agricultural expert or KVK before chemical or major field interventions."
     },
     {
       "class_index": 5,
       "class_name": "Tomato___Spider_mites Two-spotted_spider_mite",
       "disease_name": "Two-Spotted Spider Mite",
       "category": "pest",
-      "causal_agent": null,
-      "short_description": "",
-      "visible_symptoms": [],
-      "causes_and_contributing_conditions": [],
-      "environmental_factors": [],
+      "causal_agent": "Tetranychus urticae (two-spotted spider mite; NIPHM broadly lists Tetranychus spp. / red spider mite)",
+      "short_description": "Tiny sap-feeding arachnid pest inhabiting leaf undersides, causing stippling, bronzing, fine webbing, and defoliation in hot, dry weather.",
+      "visible_symptoms": [
+        "Tiny white or yellow stippling/mottling on upper leaf surfaces caused by sap feeding underneath.",
+        "Affected leaves turn reddish-brown or bronzed and may wither and dry.",
+        "Fine silken webbing over infested leaf surfaces during heavy infestations.",
+        "Flower and fruit formation can be reduced; severe feeding may stunt or kill plants."
+      ],
+      "causes_and_contributing_conditions": [
+        "Polyphagous pest colonizing more than 100-200 plant species (including tomato, brinjal, okra, cucurbits).",
+        "Colonies develop on the undersides of leaves; eggs can hatch and complete development within 1-2 weeks depending on temperature."
+      ],
+      "environmental_factors": [
+        "Warm, hot, dry weather strongly favors rapid multiplication (>90 F / ~32 C noted by UMN Extension)."
+      ],
       "similar_diseases": [],
-      "prevention_and_cultural_management": [],
-      "safe_immediate_actions": [],
-      "when_to_consult_expert": [],
-      "source_refs": [],
-      "review_status": "draft",
-      "evidence_notes": "Draft placeholder only. Populate strictly after ingesting and verifying specific primary documents from TNAU Agritech, ICAR, or NIPHM/DPPQ&S.",
-      "disclaimer": "This entry is a draft awaiting primary-source verification. Image predictions and softmax scores are not guaranteed diagnoses; consult an agricultural expert or KVK before treatment."
+      "prevention_and_cultural_management": [
+        "Use non-chemical steps first, including keeping plants healthy and conserving natural predators (predatory mites, predatory thrips, pirate/anthocorid bugs, hover flies, mirid bugs, spiders).",
+        "Scout the undersides of leaves regularly during warm, dry weather."
+      ],
+      "safe_immediate_actions": [
+        "Check leaf undersides with a hand lens for tiny moving mites and fine webbing before treating.",
+        "Distinguish mite stippling/webbing from simple drought stress."
+      ],
+      "when_to_consult_expert": [
+        "When bronzing, fine webbing, or defoliation spreads rapidly during hot, dry spells.",
+        "Before applying any acaricide/miticide (avoid unnecessary broad-spectrum sprays that harm beneficial predators; confirm current Indian registration locally)."
+      ],
+      "source_refs": [
+        {
+          "source_id": "niphm_aesa_ipm_tomato_2014",
+          "section_or_page": "pages 14, 29, 43-44 (Red spider mites)",
+          "publication_date": "2014-01",
+          "retrieval_date": "2026-12-25"
+        },
+        {
+          "source_id": "umn_spider_mites_web",
+          "section_or_page": "Quick facts, Identification, Biology, Damage",
+          "publication_date": null,
+          "retrieval_date": "2026-12-25"
+        }
+      ],
+      "review_status": "partially_verified",
+      "evidence_notes": "Partially verified. Regional taxonomy note: NIPHM (2014) describes Tetranychus spp. / red spider mite in India, whereas UMN Extension specifically describes Tetranychus urticae (two-spotted spider mite). Chemical miticides in NIPHM (2014) are excluded pending current Indian registration verification.",
+      "disclaimer": "Model predictions and softmax scores are not confirmed diagnoses. Evidence here is partially verified from cited institutional sources; consult an agricultural expert or KVK before chemical or major field interventions."
     },
     {
       "class_index": 6,
       "class_name": "Tomato___Target_Spot",
       "disease_name": "Target Spot",
       "category": "fungal",
-      "causal_agent": null,
-      "short_description": "",
-      "visible_symptoms": [],
-      "causes_and_contributing_conditions": [],
-      "environmental_factors": [],
-      "similar_diseases": [],
+      "causal_agent": "Corynespora cassiicola",
+      "short_description": "Fungal foliar and fruit disease common in warm, humid tropical, subtropical, and greenhouse production, causing ringed leaf spots and pitted fruit lesions.",
+      "visible_symptoms": [
+        "Initially dark brown, pinpoint leaf lesions resembling early bacterial spot.",
+        "Enlarging leaf lesions develop light brown-to-gray centers with dark outer concentric rings, sometimes surrounded by diffuse yellowing; lesions can coalesce and cause premature defoliation.",
+        "Dark brown, oval lesions on leaf petioles and stems.",
+        "Fruit lesions begin as small brown sunken flecks and expand into deeply pitted lesions, often with characteristic X- or star-shaped cracking during ripening."
+      ],
+      "causes_and_contributing_conditions": [
+        "Produces asexual spores (conidia) spread by wind and rain.",
+        "Broad host range (>500 plant species reported in UF/IFAS PP351); often begins inside dense inner plant canopies before becoming visible on outer foliage."
+      ],
+      "environmental_factors": [
+        "Warm temperatures (83-90 F / ~28-32 C noted by UF/IFAS) with high humidity.",
+        "Extended continuous leaf wetness (16-44 hours) supports spore germination and infection."
+      ],
+      "similar_diseases": [
+        {
+          "class_name": "Tomato___Bacterial_spot",
+          "distinguishing_symptoms": "Pinpoint early target spot lesions look nearly identical to bacterial spot; later target spot develops concentric rings and light brown-to-gray centers."
+        },
+        {
+          "class_name": "Tomato___Early_blight",
+          "distinguishing_symptoms": "Enlarging target spot lesions can resemble early blight concentric rings; inner-canopy initiation and X/star fruit cracking help differentiate target spot."
+        }
+      ],
       "prevention_and_cultural_management": [],
-      "safe_immediate_actions": [],
-      "when_to_consult_expert": [],
-      "source_refs": [],
-      "review_status": "draft",
-      "evidence_notes": "Draft placeholder only. Populate strictly after ingesting and verifying specific primary documents from Cornell Vegetables or CABI PlantwisePlus.",
-      "disclaimer": "This entry is a draft awaiting primary-source verification. Image predictions and softmax scores are not guaranteed diagnoses; consult an agricultural expert or KVK before treatment."
+      "safe_immediate_actions": [
+        "Part outer canopy foliage to inspect inner leaves and interior-facing fruits for early hidden lesions.",
+        "Document both leaf and fruit symptoms clearly before seeking lab or expert confirmation."
+      ],
+      "when_to_consult_expert": [
+        "Because target spot closely mimics bacterial spot and early blight visually, consult a plant pathology lab or KVK before choosing targeted treatments."
+      ],
+      "source_refs": [
+        {
+          "source_id": "uf_ifas_target_spot_pp351",
+          "section_or_page": "Introduction, Symptoms, Epidemiology",
+          "publication_date": null,
+          "retrieval_date": "2026-12-25"
+        }
+      ],
+      "review_status": "partially_verified",
+      "evidence_notes": "Partially verified using UF/IFAS Extension PP351 (Florida US context). No primary Indian ICAR/SAU bulletin covering Corynespora cassiicola on tomato has been verified yet, and the management section of PP351 has not yet been extracted/verified for cultural practices.",
+      "disclaimer": "Model predictions and softmax scores are not confirmed diagnoses. Evidence here is partially verified from a US extension source; regional Indian prevalence and approved management must be confirmed with a KVK or agricultural expert."
     },
     {
       "class_index": 7,
       "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
       "disease_name": "Tomato Yellow Leaf Curl Virus",
       "category": "viral",
-      "causal_agent": null,
-      "short_description": "",
-      "visible_symptoms": [],
-      "causes_and_contributing_conditions": [],
-      "environmental_factors": [],
+      "causal_agent": "Tomato yellow leaf curl virus / Tomato leaf curl virus (begomovirus complex; Indian sources refer to ToLCV / TLCV)",
+      "short_description": "Whitefly-transmitted viral disease causing severe stunting, leaf curling/crinkling, yellowing, shortened internodes, and bushy growth.",
+      "visible_symptoms": [
+        "Severe stunting of plants with shortened nodes and internodes.",
+        "Downward rolling/curling (Indian NIPHM/TNAU descriptions) or upward cup-like curling (noted in TNAU PDF p. 22) and crinkling of leaves.",
+        "Yellowing of newly emerging leaves or between veins; older leaves become leathery and brittle.",
+        "Excessive lateral branching producing a pale, bushy appearance."
+      ],
+      "causes_and_contributing_conditions": [
+        "Transmitted by the whitefly vector Bemisia tabaci.",
+        "Spreads via whiteflies and movement of infected seedlings/plants; perpetuated in weed hosts (e.g., Abutilon indicum noted by TNAU)."
+      ],
+      "environmental_factors": [
+        "Warm weather conditions favoring multiplication of whitefly (Bemisia tabaci) vector populations."
+      ],
       "similar_diseases": [],
-      "prevention_and_cultural_management": [],
-      "safe_immediate_actions": [],
-      "when_to_consult_expert": [],
-      "source_refs": [],
-      "review_status": "draft",
-      "evidence_notes": "Draft placeholder only. Populate strictly after ingesting and verifying specific primary documents from ICAR-IIHR, ICAR-IIVR, or TNAU Agritech.",
-      "disclaimer": "This entry is a draft awaiting primary-source verification. Image predictions and softmax scores are not guaranteed diagnoses; consult an agricultural expert or KVK before treatment."
+      "prevention_and_cultural_management": [
+        "Raise nurseries in protected insect-proof net houses to block whitefly entry.",
+        "Use disease-free seeds and grow recommended resistant/tolerant varieties (e.g., Arka Ananya, Kashi Vishesh, Kashi Amrit, COTH 2, TNAU Tomato Hybrid Co3 listed in NIPHM 2014 — verify latest local releases with KVK).",
+        "Grow sorghum, maize, or bajra as border/barrier crops.",
+        "Use yellow sticky traps to monitor whiteflies and remove alternate weed hosts.",
+        "Stake plants to keep foliage and fruits off the ground."
+      ],
+      "safe_immediate_actions": [
+        "Inspect leaf undersides for tiny whitefly adults and monitor nursery seedlings under netting.",
+        "Do not move suspected infected seedlings into healthy plots."
+      ],
+      "when_to_consult_expert": [
+        "When stunting, curling, and yellowing appear early in the nursery or vegetative stage, or when whitefly counts rise rapidly.",
+        "Consult a plant clinic or KVK for virus confirmation and current approved vector-management options."
+      ],
+      "source_refs": [
+        {
+          "source_id": "niphm_aesa_ipm_tomato_2014",
+          "section_or_page": "pages 14, 26, 28, 29, 31, 43, 52 (Leaf curl / ToLCV & Whitefly)",
+          "publication_date": "2014-01",
+          "retrieval_date": "2026-12-25"
+        },
+        {
+          "source_id": "tnau_horticultural_diseases_pdf",
+          "section_or_page": "page 22 (Virus diseases - Leaf curl)",
+          "publication_date": null,
+          "retrieval_date": "2026-12-25"
+        },
+        {
+          "source_id": "tnau_tomato_leaf_curl_web",
+          "section_or_page": "Field Diagnostic Symptoms, Vector, Survival, IDM",
+          "publication_date": "2023-06",
+          "retrieval_date": "2026-12-25"
+        }
+      ],
+      "review_status": "partially_verified",
+      "evidence_notes": "Partially verified. Regional taxonomy note: Inspected Indian sources (NIPHM 2014, TNAU) describe Tomato Leaf Curl Virus (ToLCV/TLCV), whereas the official model class label is TYLCV (closely related whitefly-transmitted begomovirus complex). Notice minor symptom phrasing variation across sources (downward rolling vs upward cup-like curling) preserved honestly without blending. Legacy chemical vector sprays excluded.",
+      "disclaimer": "Model predictions and softmax scores are not confirmed diagnoses. Evidence here is partially verified from cited institutional sources; viral diseases cannot be cured once infected, and visual identification cannot replace lab confirmation."
     },
     {
       "class_index": 8,
       "class_name": "Tomato___Tomato_mosaic_virus",
       "disease_name": "Tomato Mosaic Virus",
       "category": "viral",
-      "causal_agent": null,
-      "short_description": "",
-      "visible_symptoms": [],
-      "causes_and_contributing_conditions": [],
+      "causal_agent": "Tomato mosaic virus (ToMV)",
+      "short_description": "Mechanically transmitted viral disease causing light/dark green leaf mottling, distortion, stunting, and uneven fruit ripening; plant viruses have no cure once established.",
+      "visible_symptoms": [
+        "Light and dark green mottling (mosaic pattern) on leaves, sometimes accompanied by wilting of young leaves on sunny days early in infection.",
+        "Distorted, puckered, or reduced-size leaflets; severe indentation may cause 'fern leaf' symptoms.",
+        "Stunted, pale green, spindly plants.",
+        "Fruit may show uneven ripening, reduced size/number, raised or depressed off-color circles, or internal browning under the skin (brownwall)."
+      ],
+      "causes_and_contributing_conditions": [
+        "Mechanically spread via contact with hands, clothes, working labor, plant-to-plant contact, plant debris, and contaminated implements (NIPHM 2014).",
+        "Other hosts noted by UMN Extension include pepper, potato, apple, pear, cherry, and weeds such as pigweed and lamb's quarters."
+      ],
       "environmental_factors": [],
       "similar_diseases": [],
-      "prevention_and_cultural_management": [],
-      "safe_immediate_actions": [],
-      "when_to_consult_expert": [],
-      "source_refs": [],
-      "review_status": "draft",
-      "evidence_notes": "Draft placeholder only. Populate strictly after ingesting and verifying specific primary documents from ICAR-IIVR, NIPHM/DPPQ&S, or CABI PlantwisePlus.",
-      "disclaimer": "This entry is a draft awaiting primary-source verification. Image predictions and softmax scores are not guaranteed diagnoses; consult an agricultural expert or KVK before treatment."
+      "prevention_and_cultural_management": [
+        "Because plant viruses have no cure, focus management on preventing spread.",
+        "Consult nearest KVK, SAU, or ICAR institute for resistant or tolerant varieties.",
+        "Follow strict field sanitation and crop-debris removal practices."
+      ],
+      "safe_immediate_actions": [
+        "Avoid handling healthy plants immediately after touching suspected mosaic-infected plants without washing hands and cleaning tools.",
+        "Note that visual inspection alone cannot definitively identify which virus is present."
+      ],
+      "when_to_consult_expert": [
+        "Submit a plant sample to a diagnostic clinic/university lab or KVK to confirm the specific virus, as many tomato viruses look similar to the naked eye."
+      ],
+      "source_refs": [
+        {
+          "source_id": "niphm_aesa_ipm_tomato_2014",
+          "section_or_page": "pages 14, 31, 52-53 (Tomato mosaic disease)",
+          "publication_date": "2014-01",
+          "retrieval_date": "2026-12-25"
+        },
+        {
+          "source_id": "umn_tomato_viruses_web",
+          "section_or_page": "Quick facts, How to tell viruses apart, Biology",
+          "publication_date": null,
+          "retrieval_date": "2026-12-25"
+        }
+      ],
+      "review_status": "partially_verified",
+      "evidence_notes": "Partially verified using NIPHM (2014) and UMN Extension. Deliberately excluded TNAU PDF p. 22 (attributes generic 'Mosaic' to aphids, inconsistent with mechanically transmitted ToMV) and TNAU web pages tomato_diseases_7.html (GBNV/TSWV) and tomato_diseases_12.html (CMV). Additional primary ToMV sanitation/disinfection guide still to be verified.",
+      "disclaimer": "Model predictions and softmax scores are not confirmed diagnoses. Many tomato viruses share similar symptoms; laboratory testing is required for definitive virus identification."
     },
     {
       "class_index": 9,
@@ -178,18 +514,35 @@
       "disease_name": "Healthy",
       "category": "healthy",
       "causal_agent": null,
-      "short_description": "",
+      "short_description": "Baseline healthy tomato crop status; preventive Agro-Ecosystem Analysis (AESA) and cultural practices help maintain crop health and reduce pest/disease pressure.",
       "visible_symptoms": [],
       "causes_and_contributing_conditions": [],
       "environmental_factors": [],
       "similar_diseases": [],
-      "prevention_and_cultural_management": [],
-      "safe_immediate_actions": [],
-      "when_to_consult_expert": [],
-      "source_refs": [],
-      "review_status": "draft",
-      "evidence_notes": "Draft placeholder only. Populate baseline preventive cultivation practices strictly after verifying primary documents from ICAR-IIHR, ICAR-IIVR, or TNAU Agritech.",
-      "disclaimer": "This entry is a draft awaiting primary-source verification. A healthy prediction does not guarantee absence of early, latent, or unmodeled crop stress."
+      "prevention_and_cultural_management": [
+        "Conduct soil testing before sowing and apply nutrients according to soil-test recommendations.",
+        "Use healthy, certified, weed-seed-free seeds and raise seedlings on well-drained raised beds or pro-trays.",
+        "Practice deep summer ploughing, crop rotation with non-host crops, timely sowing, and avoid overlapping adjacent tomato crops.",
+        "Adopt ecological engineering (e.g., intercrops/border barrier crops such as maize, sorghum, or bajra), remove weeds/alternate hosts, avoid waterlogging and flowering-stage moisture stress, and collect/destroy crop debris.",
+        "Conserve natural enemies and use yellow/blue sticky traps for routine pest monitoring."
+      ],
+      "safe_immediate_actions": [
+        "Continue routine weekly scouting of both upper and lower leaf surfaces for early signs of pests, spots, or curling."
+      ],
+      "when_to_consult_expert": [
+        "If unexplained yellowing, wilting, curling, stippling, or spotting develops despite normal irrigation and nutrition."
+      ],
+      "source_refs": [
+        {
+          "source_id": "niphm_aesa_ipm_tomato_2014",
+          "section_or_page": "pages 26-29 (Pre-sowing, seed/seedling, vegetative common cultural practices)",
+          "publication_date": "2014-01",
+          "retrieval_date": "2026-12-25"
+        }
+      ],
+      "review_status": "partially_verified",
+      "evidence_notes": "Partially verified using NIPHM (2014) baseline AESA cultural practices. A healthy model prediction only indicates no strong visual match to the 9 modeled classes and does not rule out early, latent, soil-borne, nutritional, or unmodeled stresses (e.g., bacterial wilt, Fusarium wilt, nematodes, TSWV).",
+      "disclaimer": "A healthy image prediction does not guarantee absence of early, latent, or unmodeled crop stress. Continue routine field monitoring and consult a KVK or agricultural expert if symptoms appear."
     }
   ]
 }

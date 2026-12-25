@@ -31,8 +31,9 @@ models/*.safetensors
 data/raw/
 data/processed/
 
-# Restricted / raw third-party PDF source documents
+# Restricted / raw third-party PDF source documents and derived local artifacts
 data/documents/raw/*.pdf
+data/documents/processed/
 
 # Vector databases / local indexes (future phases)
 chroma_db/

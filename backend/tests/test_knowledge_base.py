@@ -1,6 +1,9 @@
 """Tests for KisanAI Phase 2 agricultural knowledge base and document processing."""
 
 import json
+import shutil
+import tempfile
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Optional
 
@@ -31,6 +34,13 @@ from app.services.knowledge_base import (
     validate_knowledge_base,
     write_chunks_jsonl,
 )
+
+
+@pytest.fixture
+def work_dir() -> Iterator[Path]:
+    """Provide an isolated ordinary directory without pytest's tmp_path symlink helper."""
+    with tempfile.TemporaryDirectory(prefix="kisanai_kb_test_") as temp_dir:
+        yield Path(temp_dir)
 
 
 def _write_minimal_text_pdf(output_path: Path, page_texts: list[str]) -> None:
@@ -145,7 +155,7 @@ def _make_draft_records() -> list[dict]:
 
 
 def test_real_repository_knowledge_base_validates() -> None:
-    """Committed sources.json and tomato_diseases.json must pass full validation."""
+    """Committed metadata and disease records must validate with or without local chunks."""
     sources_path = PROJECT_ROOT / "data" / "documents" / "metadata" / "sources.json"
     diseases_path = PROJECT_ROOT / "data" / "documents" / "structured" / "tomato_diseases.json"
     chunks_path = PROJECT_ROOT / "data" / "documents" / "processed" / "chunks.jsonl"
@@ -155,15 +165,49 @@ def test_real_repository_knowledge_base_validates() -> None:
         diseases_path=diseases_path,
         chunks_path=chunks_path,
     )
-    assert summary["source_count"] >= 1
+    assert summary["source_count"] >= 18
     assert summary["disease_record_count"] == 10
-    assert summary["status_counts"]["draft"] == 10
-    assert not chunks_path.exists()
+    assert sum(summary["status_counts"].values()) == 10
+    assert summary["status_counts"]["verified"] == 0
+    assert all(rec["source_ref_count"] >= 1 for rec in summary["records"])
+    if chunks_path.is_file():
+        assert summary["chunk_count"] > 0
+    else:
+        assert summary["chunk_count"] == 0
+        print("Local chunks.jsonl not present; validated committed metadata and records only.")
 
 
-def test_valid_txt_extraction_and_heading_sections(tmp_path: Path) -> None:
+def test_fresh_clone_validates_without_local_chunks(work_dir: Path) -> None:
+    """Validator must succeed on a fresh clone lacking Git-ignored local artifacts."""
+    src_sources = PROJECT_ROOT / "data" / "documents" / "metadata" / "sources.json"
+    src_diseases = PROJECT_ROOT / "data" / "documents" / "structured" / "tomato_diseases.json"
+
+    clone_sources = work_dir / "data" / "documents" / "metadata" / "sources.json"
+    clone_diseases = work_dir / "data" / "documents" / "structured" / "tomato_diseases.json"
+    absent_chunks = work_dir / "data" / "documents" / "processed" / "chunks.jsonl"
+
+    clone_sources.parent.mkdir(parents=True)
+    clone_diseases.parent.mkdir(parents=True)
+    shutil.copy2(src_sources, clone_sources)
+    shutil.copy2(src_diseases, clone_diseases)
+
+    assert not absent_chunks.exists()
+    summary = validate_knowledge_base(
+        sources_path=clone_sources,
+        diseases_path=clone_diseases,
+        chunks_path=absent_chunks,
+    )
+    assert summary["source_count"] >= 18
+    assert summary["disease_record_count"] == 10
+    assert sum(summary["status_counts"].values()) == 10
+    assert summary["status_counts"]["verified"] == 0
+    assert all(rec["source_ref_count"] >= 1 for rec in summary["records"])
+    assert summary["chunk_count"] == 0
+
+
+def test_valid_txt_extraction_and_heading_sections(work_dir: Path) -> None:
     """TXT/MD extraction should normalize Unicode, clean hyphenations, and keep headings."""
-    doc_path = tmp_path / "notes.md"
+    doc_path = work_dir / "notes.md"
     doc_path.write_text(
         "# Symptoms\r\nLeaves show con-\ncentric spots.\r\n\r\n\r\n# Prevention\r\nRotate crops.\n",
         encoding="utf-8",
@@ -176,9 +220,9 @@ def test_valid_txt_extraction_and_heading_sections(tmp_path: Path) -> None:
     assert "Rotate crops." in extracted.sections[1].text
 
 
-def test_valid_pdf_extraction_preserves_page_numbers(tmp_path: Path) -> None:
+def test_valid_pdf_extraction_preserves_page_numbers(work_dir: Path) -> None:
     """PDF extraction must retain page-level provenance labels."""
-    pdf_path = tmp_path / "bulletin.pdf"
+    pdf_path = work_dir / "bulletin.pdf"
     _write_minimal_text_pdf(
         pdf_path,
         [
@@ -193,40 +237,40 @@ def test_valid_pdf_extraction_preserves_page_numbers(tmp_path: Path) -> None:
     assert "crop rotation" in extracted.sections[1].text.lower()
 
 
-def test_empty_documents_rejected(tmp_path: Path) -> None:
+def test_empty_documents_rejected(work_dir: Path) -> None:
     """Zero-byte and whitespace-only documents must raise EmptyDocumentError."""
-    zero_txt = tmp_path / "empty.txt"
+    zero_txt = work_dir / "empty.txt"
     zero_txt.write_bytes(b"")
     with pytest.raises(EmptyDocumentError):
         extract_document(zero_txt)
 
-    blank_txt = tmp_path / "blank.txt"
+    blank_txt = work_dir / "blank.txt"
     blank_txt.write_text("   \n\t\r\n  ", encoding="utf-8")
     with pytest.raises(EmptyDocumentError):
         extract_document(blank_txt)
 
-    zero_pdf = tmp_path / "empty.pdf"
+    zero_pdf = work_dir / "empty.pdf"
     zero_pdf.write_bytes(b"")
     with pytest.raises(EmptyDocumentError):
         extract_document(zero_pdf)
 
 
-def test_corrupted_pdf_and_invalid_utf8_rejected(tmp_path: Path) -> None:
+def test_corrupted_pdf_and_invalid_utf8_rejected(work_dir: Path) -> None:
     """Corrupted PDFs and invalid UTF-8 text files must raise CorruptedDocumentError."""
-    bad_pdf = tmp_path / "broken.pdf"
+    bad_pdf = work_dir / "broken.pdf"
     bad_pdf.write_bytes(b"%PDF-1.4\nnot-a-valid-pdf-stream\n%%EOF")
     with pytest.raises(CorruptedDocumentError):
         extract_document(bad_pdf)
 
-    bad_txt = tmp_path / "bad_encoding.txt"
+    bad_txt = work_dir / "bad_encoding.txt"
     bad_txt.write_bytes(b"\xff\xfe\xfa\xfb")
     with pytest.raises(CorruptedDocumentError):
         extract_document(bad_txt)
 
 
-def test_scanned_only_pdf_rejected_without_ocr(tmp_path: Path) -> None:
+def test_scanned_only_pdf_rejected_without_ocr(work_dir: Path) -> None:
     """A valid PDF with blank/image-only pages (no embedded text) must raise ScannedPdfError."""
-    scanned_pdf = tmp_path / "scanned.pdf"
+    scanned_pdf = work_dir / "scanned.pdf"
     writer = PdfWriter()
     writer.add_blank_page(width=612, height=792)
     with scanned_pdf.open("wb") as handle:
@@ -236,9 +280,9 @@ def test_scanned_only_pdf_rejected_without_ocr(tmp_path: Path) -> None:
         extract_document(scanned_pdf)
 
 
-def test_metadata_preservation_and_deterministic_chunk_ids(tmp_path: Path) -> None:
+def test_metadata_preservation_and_deterministic_chunk_ids(work_dir: Path) -> None:
     """Chunks must retain complete source metadata and yield identical IDs across runs."""
-    doc_path = tmp_path / "sample.txt"
+    doc_path = work_dir / "sample.txt"
     paragraph = " ".join(["tomato"] * 200)
     doc_path.write_text(f"# Overview\n{paragraph}\n\n{paragraph}\n", encoding="utf-8")
 
@@ -268,16 +312,16 @@ def test_metadata_preservation_and_deterministic_chunk_ids(tmp_path: Path) -> No
     assert chunk.word_count == len(chunk.text.split())
 
     # Round-trip JSONL persistence check
-    out_jsonl = tmp_path / "chunks.jsonl"
+    out_jsonl = work_dir / "chunks.jsonl"
     write_chunks_jsonl(first_run, out_jsonl)
     reloaded = load_chunks_jsonl(out_jsonl)
     assert reloaded == first_run
 
 
-def test_duplicate_detection_registry_and_build(tmp_path: Path) -> None:
+def test_duplicate_detection_registry_and_build(work_dir: Path) -> None:
     """Duplicate SHA-256 documents must fail both registry validation and build."""
-    raw_dir = tmp_path / "raw"
-    processed_dir = tmp_path / "processed"
+    raw_dir = work_dir / "raw"
+    processed_dir = work_dir / "processed"
     raw_dir.mkdir()
 
     content = "# Early Blight\nDistinct lesion management note.\n"
@@ -293,7 +337,7 @@ def test_duplicate_detection_registry_and_build(tmp_path: Path) -> None:
             ]
         )
 
-    sources_path = tmp_path / "sources.json"
+    sources_path = work_dir / "sources.json"
     registry = SourceRegistry(
         sources=[
             _make_source(source_id="src_a", local_filename="doc_a.txt"),
@@ -337,7 +381,7 @@ def test_invalid_class_identifiers_rejected() -> None:
         DiseaseKnowledgeBase(records=records)  # type: ignore[arg-type]
 
 
-def test_missing_source_references_and_unsafe_paths_rejected(tmp_path: Path) -> None:
+def test_missing_source_references_and_unsafe_paths_rejected(work_dir: Path) -> None:
     """Missing source_refs, dangling source_id links, and path traversal must fail."""
     with pytest.raises(ValidationError):
         DiseaseKnowledgeRecord(
@@ -375,8 +419,8 @@ def test_missing_source_references_and_unsafe_paths_rejected(tmp_path: Path) -> 
         )
 
     # Dangling source_ref in tomato_diseases.json
-    sources_path = tmp_path / "sources.json"
-    diseases_path = tmp_path / "diseases.json"
+    sources_path = work_dir / "sources.json"
+    diseases_path = work_dir / "diseases.json"
     sources_path.write_text(SourceRegistry(sources=[_make_source()]).model_dump_json(), encoding="utf-8")
     records = _make_draft_records()
     records[1]["source_refs"] = [
@@ -389,9 +433,9 @@ def test_missing_source_references_and_unsafe_paths_rejected(tmp_path: Path) -> 
         validate_knowledge_base(sources_path=sources_path, diseases_path=diseases_path)
 
 
-def test_chunk_integrity_validation_catches_tampering(tmp_path: Path) -> None:
+def test_chunk_integrity_validation_catches_tampering(work_dir: Path) -> None:
     """Modified chunk text or mismatched metadata must fail KnowledgeChunk validation."""
-    doc_path = tmp_path / "sample.txt"
+    doc_path = work_dir / "sample.txt"
     doc_path.write_text("# Notes\nClean tomato leaf observation text.\n", encoding="utf-8")
     chunk = chunk_document(extract_document(doc_path), _make_source())[0]
 
