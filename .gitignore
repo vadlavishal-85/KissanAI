@@ -31,6 +31,9 @@ models/*.safetensors
 data/raw/
 data/processed/
 
+# Restricted / raw third-party PDF source documents
+data/documents/raw/*.pdf
+
 # Vector databases / local indexes (future phases)
 chroma_db/
 *.sqlite3
