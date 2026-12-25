@@ -26,6 +26,7 @@ models/*.ckpt
 models/*.onnx
 models/*.bin
 models/*.safetensors
+models/embeddings/
 
 # Datasets (raw and processed)
 data/raw/
@@ -34,6 +35,9 @@ data/processed/
 # Restricted / raw third-party PDF source documents and derived local artifacts
 data/documents/raw/*.pdf
 data/documents/processed/
+
+# Generated evaluation outputs
+data/evaluation/results/
 
 # Vector databases / local indexes (future phases)
 chroma_db/

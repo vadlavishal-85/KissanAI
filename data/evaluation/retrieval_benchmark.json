@@ -1,0 +1,1695 @@
+{
+  "schema_version": "1.1.0",
+  "benchmark_name": "kisanai_multilingual_retrieval_benchmark_v1",
+  "notes": "Authored natural English, Hindi, and Telugu queries grounded in the 18 curated tomato chunks. All 90 original in-domain queries (classes 0-9) and ood_en_01..04 texts are preserved verbatim. Classes 3 (Leaf Mold), 6 (Target Spot), and 9 (Healthy) have zero approved local chunks and expect insufficient evidence. Expanded in Phase 3 Step 4A with 36 multilingual OOD queries (12 EN, 12 HI, 12 TE across 7 non-agricultural domains, including 5 lexical hard-negative topics).",
+  "queries": [
+    {
+      "query_id": "cls0_en_01",
+      "language": "en",
+      "query": "What do bacterial spot lesions look like on tomato leaves and green fruits?",
+      "expected_class_index": 0,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_8206acd0ce32de91"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 51"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls0_en_02",
+      "language": "en",
+      "query": "How does tomato bacterial leaf spot survive between seasons and spread in rain?",
+      "expected_class_index": 0,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_8206acd0ce32de91"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 51"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls0_en_03",
+      "language": "en",
+      "query": "Why do scabby raised spots appear on green tomatoes after heavy rainstorms?",
+      "expected_class_index": 0,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_8206acd0ce32de91"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 51"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls0_hi_01",
+      "language": "hi",
+      "query": "टमाटर की पत्तियों और कच्चे फलों पर जीवाणु धब्बा रोग कैसा दिखता है?",
+      "expected_class_index": 0,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_8206acd0ce32de91"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 51"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls0_hi_02",
+      "language": "hi",
+      "query": "तेज बारिश के बाद टमाटर में बैक्टीरियल लीफ स्पॉट कैसे फैलता है?",
+      "expected_class_index": 0,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_8206acd0ce32de91"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 51"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls0_hi_03",
+      "language": "hi",
+      "query": "हरे टमाटर पर खुरदरे धब्बे और पत्तियों का पीला पड़ना किस रोग का संकेत है?",
+      "expected_class_index": 0,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_8206acd0ce32de91"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 51"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls0_te_01",
+      "language": "te",
+      "query": "టమాటా ఆకులు మరియు పచ్చి కాయలపై బ్యాక్టీరియల్ స్పాట్ మచ్చలు ఎలా కనిపిస్తాయి?",
+      "expected_class_index": 0,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_8206acd0ce32de91"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 51"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls0_te_02",
+      "language": "te",
+      "query": "భారీ వర్షాల తర్వాత టమాటాలో బ్యాక్టీరియల్ ఆకు మచ్చ తెగులు ఎలా వ్యాపిస్తుంది?",
+      "expected_class_index": 0,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_8206acd0ce32de91"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 51"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls0_te_03",
+      "language": "te",
+      "query": "పచ్చి టమాటా కాయలపై గరుకుగా ఉండే గోధుమ రంగు మచ్చలు ఎందుకు వస్తాయి?",
+      "expected_class_index": 0,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_8206acd0ce32de91"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 51"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls1_en_01",
+      "language": "en",
+      "query": "What are the symptoms of early blight in tomato plants?",
+      "expected_class_index": 1,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_092298e4b192222e",
+        "chk_03970f8709028f6e"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 50",
+        "tnau_horticultural_diseases_pdf:page 23"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls1_en_02",
+      "language": "en",
+      "query": "Why do older tomato leaves show dark spots with concentric bull's-eye rings?",
+      "expected_class_index": 1,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_092298e4b192222e",
+        "chk_03970f8709028f6e"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 50",
+        "tnau_horticultural_diseases_pdf:page 23"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls1_en_03",
+      "language": "en",
+      "query": "What cultural practices help prevent Alternaria early blight in tomato nurseries?",
+      "expected_class_index": 1,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_ca7d75dbd7430c29",
+        "chk_03970f8709028f6e"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 27",
+        "tnau_horticultural_diseases_pdf:page 23"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls1_hi_01",
+      "language": "hi",
+      "query": "टमाटर में अगेती झुलसा रोग के लक्षण क्या हैं?",
+      "expected_class_index": 1,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_092298e4b192222e",
+        "chk_03970f8709028f6e"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 50",
+        "tnau_horticultural_diseases_pdf:page 23"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls1_hi_02",
+      "language": "hi",
+      "query": "पुरानी टमाटर पत्तियों पर गोल छल्ले जैसे काले धब्बे किस बीमारी से बनते हैं?",
+      "expected_class_index": 1,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_092298e4b192222e",
+        "chk_03970f8709028f6e"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 50",
+        "tnau_horticultural_diseases_pdf:page 23"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls1_hi_03",
+      "language": "hi",
+      "query": "अल्टरनेरिया अगेती झुलसा से बचाव के लिए नर्सरी में कौन से उपाय करें?",
+      "expected_class_index": 1,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_ca7d75dbd7430c29",
+        "chk_03970f8709028f6e"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 27",
+        "tnau_horticultural_diseases_pdf:page 23"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls1_te_01",
+      "language": "te",
+      "query": "టమాటాలో ఎర్లీ బ్లైట్ వ్యాధి లక్షణాలు ఏమిటి?",
+      "expected_class_index": 1,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_092298e4b192222e",
+        "chk_03970f8709028f6e"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 50",
+        "tnau_horticultural_diseases_pdf:page 23"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls1_te_02",
+      "language": "te",
+      "query": "పాత టమాటా ఆకులపై వలయాకార నల్ల మచ్చలు ఏ తెగులు వల్ల వస్తాయి?",
+      "expected_class_index": 1,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_092298e4b192222e",
+        "chk_03970f8709028f6e"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 50",
+        "tnau_horticultural_diseases_pdf:page 23"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls1_te_03",
+      "language": "te",
+      "query": "ఆల్టర్నేరియా ఆకు మచ్చ తెగులు రాకుండా నారుమడిలో ఏ జాగ్రత్తలు తీసుకోవాలి?",
+      "expected_class_index": 1,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_ca7d75dbd7430c29",
+        "chk_03970f8709028f6e"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 27",
+        "tnau_horticultural_diseases_pdf:page 23"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls2_en_01",
+      "language": "en",
+      "query": "How can I identify late blight on tomato leaves and green fruits?",
+      "expected_class_index": 2,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_03970f8709028f6e"
+      ],
+      "expected_source_pages": [
+        "tnau_horticultural_diseases_pdf:page 23"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls2_en_02",
+      "language": "en",
+      "query": "What weather conditions favor Phytophthora late blight in tomato crops?",
+      "expected_class_index": 2,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_03970f8709028f6e"
+      ],
+      "expected_source_pages": [
+        "tnau_horticultural_diseases_pdf:page 23"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls2_en_03",
+      "language": "en",
+      "query": "Should overhead irrigation be avoided to manage tomato late blight?",
+      "expected_class_index": 2,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_6a062807a4e3cc24"
+      ],
+      "expected_source_pages": [
+        "tnau_horticultural_diseases_pdf:page 24"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls2_hi_01",
+      "language": "hi",
+      "query": "टमाटर की पत्तियों और फलों पर पछेती झुलसा की पहचान कैसे करें?",
+      "expected_class_index": 2,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_03970f8709028f6e"
+      ],
+      "expected_source_pages": [
+        "tnau_horticultural_diseases_pdf:page 23"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls2_hi_02",
+      "language": "hi",
+      "query": "किस मौसम में टमाटर में लेट ब्लाइट तेजी से बढ़ता है?",
+      "expected_class_index": 2,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_03970f8709028f6e"
+      ],
+      "expected_source_pages": [
+        "tnau_horticultural_diseases_pdf:page 23"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls2_hi_03",
+      "language": "hi",
+      "query": "पछेती झुलसा रोकने के लिए ऊपर से सिंचाई और फसल चक्र पर क्या सलाह है?",
+      "expected_class_index": 2,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_6a062807a4e3cc24"
+      ],
+      "expected_source_pages": [
+        "tnau_horticultural_diseases_pdf:page 24"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls2_te_01",
+      "language": "te",
+      "query": "టమాటా ఆకులు మరియు కాయలపై లేట్ బ్లైట్ తెగులును ఎలా గుర్తించాలి?",
+      "expected_class_index": 2,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_03970f8709028f6e"
+      ],
+      "expected_source_pages": [
+        "tnau_horticultural_diseases_pdf:page 23"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls2_te_02",
+      "language": "te",
+      "query": "ఎలాంటి వాతావరణంలో టమాటాలో ఫైటోఫ్తోరా తెగులు వేగంగా వ్యాపిస్తుంది?",
+      "expected_class_index": 2,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_03970f8709028f6e"
+      ],
+      "expected_source_pages": [
+        "tnau_horticultural_diseases_pdf:page 23"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls2_te_03",
+      "language": "te",
+      "query": "లేట్ బ్లైట్ నియంత్రణకు పైనుంచి నీరు పోయడం మానివేసి పంట మార్పిడి చేయాలా?",
+      "expected_class_index": 2,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_6a062807a4e3cc24"
+      ],
+      "expected_source_pages": [
+        "tnau_horticultural_diseases_pdf:page 24"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls3_en_01",
+      "language": "en",
+      "query": "What are the symptoms of tomato leaf mold in greenhouses?",
+      "expected_class_index": 3,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls3_en_02",
+      "language": "en",
+      "query": "Why is olive-green velvety mold growing under my tomato leaves?",
+      "expected_class_index": 3,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls3_en_03",
+      "language": "en",
+      "query": "How does high humidity affect Passalora fulva leaf mold in tomatoes?",
+      "expected_class_index": 3,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls3_hi_01",
+      "language": "hi",
+      "query": "पॉलीहाउस में टमाटर के लीफ मोल्ड रोग के लक्षण क्या होते हैं?",
+      "expected_class_index": 3,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls3_hi_02",
+      "language": "hi",
+      "query": "टमाटर की पत्तियों के निचले हिस्से पर जैतून-हरी फफूंद क्यों दिखती है?",
+      "expected_class_index": 3,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls3_hi_03",
+      "language": "hi",
+      "query": "अधिक नमी में टमाटर के पत्ता मोल्ड से बचाव कैसे करें?",
+      "expected_class_index": 3,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls3_te_01",
+      "language": "te",
+      "query": "గ్రీన్‌హౌస్ టమాటాల్లో లీఫ్ మోల్డ్ వ్యాధి లక్షణాలు ఏమిటి?",
+      "expected_class_index": 3,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls3_te_02",
+      "language": "te",
+      "query": "టమాటా ఆకుల కింద ఆలివ్ ఆకుపచ్చ వెల్వెట్ బూజు ఎందుకు వస్తుంది?",
+      "expected_class_index": 3,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls3_te_03",
+      "language": "te",
+      "query": "అధిక తేమ వల్ల టమాటాలో వచ్చే లీఫ్ మోల్డ్ నివారణ ఎలా?",
+      "expected_class_index": 3,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls4_en_01",
+      "language": "en",
+      "query": "What are the symptoms of Septoria leaf spot on tomato leaves?",
+      "expected_class_index": 4,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_c4f6150ff08a1801",
+        "chk_2a5731386774edba"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 49",
+        "tnau_horticultural_diseases_pdf:page 21"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls4_en_02",
+      "language": "en",
+      "query": "How does Septoria leaf spot survive and spread between tomato plants?",
+      "expected_class_index": 4,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_c4f6150ff08a1801",
+        "chk_2a5731386774edba"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 49",
+        "tnau_horticultural_diseases_pdf:page 21"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls4_en_03",
+      "language": "en",
+      "query": "Why do small round spots with grey centers and dark margins start on lower leaves?",
+      "expected_class_index": 4,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_c4f6150ff08a1801",
+        "chk_2a5731386774edba"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 49",
+        "tnau_horticultural_diseases_pdf:page 21"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls4_hi_01",
+      "language": "hi",
+      "query": "टमाटर की पत्तियों पर सेप्टोरिया लीफ स्पॉट के लक्षण क्या हैं?",
+      "expected_class_index": 4,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_c4f6150ff08a1801",
+        "chk_2a5731386774edba"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 49",
+        "tnau_horticultural_diseases_pdf:page 21"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls4_hi_02",
+      "language": "hi",
+      "query": "सेप्टोरिया पत्ता धब्बा रोग बारिश और हवा से कैसे फैलता है?",
+      "expected_class_index": 4,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_c4f6150ff08a1801",
+        "chk_2a5731386774edba"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 49",
+        "tnau_horticultural_diseases_pdf:page 21"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls4_hi_03",
+      "language": "hi",
+      "query": "निचली पत्तियों पर भूरे किनारे और बीच में स्लेटी रंग के छोटे धब्बे किस रोग के हैं?",
+      "expected_class_index": 4,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_c4f6150ff08a1801",
+        "chk_2a5731386774edba"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 49",
+        "tnau_horticultural_diseases_pdf:page 21"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls4_te_01",
+      "language": "te",
+      "query": "టమాటాలో సెప్టోరియా ఆకు మచ్చ తెగులు లక్షణాలు ఏమిటి?",
+      "expected_class_index": 4,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_c4f6150ff08a1801",
+        "chk_2a5731386774edba"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 49",
+        "tnau_horticultural_diseases_pdf:page 21"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls4_te_02",
+      "language": "te",
+      "query": "వర్షపు చినుకులు మరియు గాలి ద్వారా సెప్టోరియా తెగులు ఎలా వ్యాపిస్తుంది?",
+      "expected_class_index": 4,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_c4f6150ff08a1801",
+        "chk_2a5731386774edba"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 49",
+        "tnau_horticultural_diseases_pdf:page 21"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls4_te_03",
+      "language": "te",
+      "query": "కింది ఆకులపై మధ్యలో బూడిద రంగు ఉండి చుట్టూ నల్లని అంచుతో చిన్న మచ్చలు ఎందుకు వస్తాయి?",
+      "expected_class_index": 4,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_c4f6150ff08a1801",
+        "chk_2a5731386774edba"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 49",
+        "tnau_horticultural_diseases_pdf:page 21"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls5_en_01",
+      "language": "en",
+      "query": "What damage symptoms do red spider mites cause on tomato leaves?",
+      "expected_class_index": 5,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_da0ce08d9c438885"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 44"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls5_en_02",
+      "language": "en",
+      "query": "Which natural predators help control spider mites in tomato fields?",
+      "expected_class_index": 5,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_da0ce08d9c438885"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 44"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls5_en_03",
+      "language": "en",
+      "query": "Describe the eggs, nymphs and adult biology of red spider mites on tomato.",
+      "expected_class_index": 5,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_ffdd1ba2907c067a"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 43"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls5_hi_01",
+      "language": "hi",
+      "query": "टमाटर की पत्तियों पर लाल मकड़ी के नुकसान के लक्षण क्या हैं?",
+      "expected_class_index": 5,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_da0ce08d9c438885"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 44"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls5_hi_02",
+      "language": "hi",
+      "query": "कौन से मित्र कीट और परभक्षी टमाटर में स्पाइडर माइट को नियंत्रित करते हैं?",
+      "expected_class_index": 5,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_da0ce08d9c438885"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 44"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls5_hi_03",
+      "language": "hi",
+      "query": "टमाटर में माइट के अंडे और निम्फ कहां पाए जाते हैं और कैसा जाला बनाते हैं?",
+      "expected_class_index": 5,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_ffdd1ba2907c067a",
+        "chk_da0ce08d9c438885"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 43",
+        "niphm_aesa_ipm_tomato_2014:page 44"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls5_te_01",
+      "language": "te",
+      "query": "టమాటా ఆకులపై ఎర్ర నల్లి పురుగు వల్ల ఎలాంటి నష్టం లక్షణాలు కనిపిస్తాయి?",
+      "expected_class_index": 5,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_da0ce08d9c438885"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 44"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls5_te_02",
+      "language": "te",
+      "query": "టమాటా పొలంలో స్పైడర్ మైట్స్‌ను అరికట్టే సహజ శత్రువులు ఏవి?",
+      "expected_class_index": 5,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_da0ce08d9c438885"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 44"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls5_te_03",
+      "language": "te",
+      "query": "టమాటాలో ఎర్ర నల్లి గుడ్లు మరియు పిల్లల జీవన చక్రం ఎలా ఉంటుంది?",
+      "expected_class_index": 5,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_ffdd1ba2907c067a"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 43"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls6_en_01",
+      "language": "en",
+      "query": "What are the symptoms of Corynespora target spot on tomato fruit?",
+      "expected_class_index": 6,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls6_en_02",
+      "language": "en",
+      "query": "How do you tell target spot apart from early blight in tomatoes?",
+      "expected_class_index": 6,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls6_en_03",
+      "language": "en",
+      "query": "What weather conditions trigger target spot outbreaks in dense canopies?",
+      "expected_class_index": 6,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls6_hi_01",
+      "language": "hi",
+      "query": "टमाटर के फलों पर टारगेट स्पॉट रोग के क्या लक्षण दिखते हैं?",
+      "expected_class_index": 6,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls6_hi_02",
+      "language": "hi",
+      "query": "कोरीनेस्पोरा टारगेट स्पॉट और अगेती झुलसा में अंतर कैसे पहचानें?",
+      "expected_class_index": 6,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls6_hi_03",
+      "language": "hi",
+      "query": "घनी फसल में टारगेट स्पॉट रोग किन परिस्थितियों में फैलता है?",
+      "expected_class_index": 6,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls6_te_01",
+      "language": "te",
+      "query": "టమాటా కాయలపై టార్గెట్ స్పాట్ తెగులు లక్షణాలు ఏమిటి?",
+      "expected_class_index": 6,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls6_te_02",
+      "language": "te",
+      "query": "టమాటాలో టార్గెట్ స్పాట్ మరియు ఎర్లీ బ్లైట్ మధ్య తేడా ఎలా గుర్తించాలి?",
+      "expected_class_index": 6,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls6_te_03",
+      "language": "te",
+      "query": "దట్టమైన టమాటా పంటలో కొరినెస్పోరా తెగులు ఎందుకు వస్తుంది?",
+      "expected_class_index": 6,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls7_en_01",
+      "language": "en",
+      "query": "What causes yellow leaf curl disease in tomato and what are its symptoms?",
+      "expected_class_index": 7,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_41cc807cdc55f49f",
+        "chk_62597a158e250c06"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 52",
+        "tnau_horticultural_diseases_pdf:page 22"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls7_en_02",
+      "language": "en",
+      "query": "Which tomato varieties are tolerant or resistant to tomato leaf curl virus?",
+      "expected_class_index": 7,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_272250f8bf17aa62"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 26"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls7_en_03",
+      "language": "en",
+      "query": "How can sticky traps and protected nurseries reduce whitefly vector spread?",
+      "expected_class_index": 7,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_890825f22c5c3fea",
+        "chk_2fa4493a72544cd5"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 22",
+        "niphm_aesa_ipm_tomato_2014:page 28"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls7_hi_01",
+      "language": "hi",
+      "query": "टमाटर में पत्ती मरोड़ रोग किस कारण से होता है और इसके लक्षण क्या हैं?",
+      "expected_class_index": 7,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_41cc807cdc55f49f",
+        "chk_62597a158e250c06"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 52",
+        "tnau_horticultural_diseases_pdf:page 22"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls7_hi_02",
+      "language": "hi",
+      "query": "टमाटर लीफ कर्ल वायरस के प्रति कौन सी किस्में सहनशील या प्रतिरोधी हैं?",
+      "expected_class_index": 7,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_272250f8bf17aa62"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 26"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls7_hi_03",
+      "language": "hi",
+      "query": "सफेद मक्खी रोकने के लिए पीले स्टिकी ट्रैप और नेट नर्सरी कैसे मदद करते हैं?",
+      "expected_class_index": 7,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_890825f22c5c3fea",
+        "chk_2fa4493a72544cd5"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 22",
+        "niphm_aesa_ipm_tomato_2014:page 28"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls7_te_01",
+      "language": "te",
+      "query": "టమాటాలో ఆకు ముడత వైరస్ దేని వల్ల వస్తుంది మరియు లక్షణాలు ఏమిటి?",
+      "expected_class_index": 7,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_41cc807cdc55f49f",
+        "chk_62597a158e250c06"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 52",
+        "tnau_horticultural_diseases_pdf:page 22"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls7_te_02",
+      "language": "te",
+      "query": "టమాటా లీఫ్ కర్ల్ వైరస్‌ను తట్టుకునే రకాలు ఏవి?",
+      "expected_class_index": 7,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_272250f8bf17aa62"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 26"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls7_te_03",
+      "language": "te",
+      "query": "తెల్లదోమ వ్యాప్తిని తగ్గించడానికి పసుపు జిగురు అట్టలు మరియు నెట్ నారుమడి ఎలా ఉపయోగపడతాయి?",
+      "expected_class_index": 7,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_890825f22c5c3fea",
+        "chk_2fa4493a72544cd5"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 22",
+        "niphm_aesa_ipm_tomato_2014:page 28"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls8_en_01",
+      "language": "en",
+      "query": "What leaf mottling and fern-leaf symptoms occur in tomato mosaic disease?",
+      "expected_class_index": 8,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_41cc807cdc55f49f"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 52"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls8_en_02",
+      "language": "en",
+      "query": "How is tomato mosaic virus transmitted by hands, clothes, and tools?",
+      "expected_class_index": 8,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_b2716d0fb6ff16e8"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 53"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls8_en_03",
+      "language": "en",
+      "query": "How does mechanical contact spread mosaic virus between healthy and infected plants?",
+      "expected_class_index": 8,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_b2716d0fb6ff16e8"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 53"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls8_hi_01",
+      "language": "hi",
+      "query": "टमाटर मोजेक रोग में पत्तियों पर हल्के-गहरे हरे धब्बे और फर्न लीफ कैसे दिखते हैं?",
+      "expected_class_index": 8,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_41cc807cdc55f49f"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 52"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls8_hi_02",
+      "language": "hi",
+      "query": "हाथ, कपड़ों और औजारों से टमाटर मोजेक वायरस कैसे फैलता है?",
+      "expected_class_index": 8,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_b2716d0fb6ff16e8"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 53"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls8_hi_03",
+      "language": "hi",
+      "query": "स्वस्थ और संक्रमित पौधों के आपसी संपर्क से मोजेक वायरस का फैलाव कैसे होता है?",
+      "expected_class_index": 8,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_b2716d0fb6ff16e8"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 53"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls8_te_01",
+      "language": "te",
+      "query": "టమాటా మొజాయిక్ వైరస్‌లో ఆకుల మచ్చలు మరియు ఫెర్న్ లీఫ్ లక్షణాలు ఎలా ఉంటాయి?",
+      "expected_class_index": 8,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_41cc807cdc55f49f"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 52"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls8_te_02",
+      "language": "te",
+      "query": "చేతులు, బట్టలు మరియు పనిముట్ల ద్వారా టమాటా మొజాయిక్ వైరస్ ఎలా వ్యాపిస్తుంది?",
+      "expected_class_index": 8,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_b2716d0fb6ff16e8"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 53"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls8_te_03",
+      "language": "te",
+      "query": "వ్యాధి సోకిన మొక్కలను తాకడం వల్ల ఆరోగ్యకరమైన మొక్కలకు మొజాయిక్ ఎలా అంటుకుంటుంది?",
+      "expected_class_index": 8,
+      "expected_status": "sufficient",
+      "expected_relevant_chunk_ids": [
+        "chk_b2716d0fb6ff16e8"
+      ],
+      "expected_source_pages": [
+        "niphm_aesa_ipm_tomato_2014:page 53"
+      ],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls9_en_01",
+      "language": "en",
+      "query": "What do completely healthy tomato leaves look like?",
+      "expected_class_index": 9,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls9_en_02",
+      "language": "en",
+      "query": "How can I confirm my tomato leaf image shows no disease or stress?",
+      "expected_class_index": 9,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls9_en_03",
+      "language": "en",
+      "query": "What visual traits distinguish a healthy tomato leaf from an early infection?",
+      "expected_class_index": 9,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls9_hi_01",
+      "language": "hi",
+      "query": "पूरी तरह स्वस्थ टमाटर की पत्तियां कैसी दिखती हैं?",
+      "expected_class_index": 9,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls9_hi_02",
+      "language": "hi",
+      "query": "कैसे पुष्टि करें कि टमाटर का पौधा पूरी तरह स्वस्थ और रोगमुक्त है?",
+      "expected_class_index": 9,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls9_hi_03",
+      "language": "hi",
+      "query": "स्वस्थ टमाटर पत्ती के मुख्य दृश्य लक्षण क्या होते हैं?",
+      "expected_class_index": 9,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls9_te_01",
+      "language": "te",
+      "query": "పూర్తిగా ఆరోగ్యకరమైన టమాటా ఆకులు ఎలా కనిపిస్తాయి?",
+      "expected_class_index": 9,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls9_te_02",
+      "language": "te",
+      "query": "నా టమాటా మొక్కకు ఎలాంటి తెగులు లేదని ఎలా నిర్ధారించాలి?",
+      "expected_class_index": 9,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "cls9_te_03",
+      "language": "te",
+      "query": "ఆరోగ్యకరమైన టమాటా ఆకును ప్రాథమిక వ్యాధి నుండి ఎలా వేరు చేసి గుర్తించాలి?",
+      "expected_class_index": 9,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "in_domain",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_en_01",
+      "language": "en",
+      "query": "How do I configure a Kubernetes ingress controller for TLS termination?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "cloud_kubernetes",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_hi_01",
+      "language": "hi",
+      "query": "सुरक्षित एन्क्रिप्टेड कनेक्शन समाप्त करने के लिए कुबेरनेट्स इनग्रेस नियंत्रक को कैसे सेटअप किया जाता है?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "cloud_kubernetes",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_te_01",
+      "language": "te",
+      "query": "సురక్షిత కనెక్షన్లను నిర్వహించడానికి కుబెర్నెటీస్ ఇన్‌గ్రెస్ నియంత్రకాన్ని ఎలా అమర్చాలి?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "cloud_kubernetes",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_en_02",
+      "language": "en",
+      "query": "How do decorators and context managers work in Python programming?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "programming_software",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_hi_02",
+      "language": "hi",
+      "query": "पायथन प्रोग्रामिंग में डेकोरेटर और संदर्भ प्रबंधक कैसे काम करते हैं?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "programming_software",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_te_02",
+      "language": "te",
+      "query": "పైథాన్ ప్రోగ్రామింగ్‌లో డెకరేటర్లు మరియు సందర్భ నిర్వాహకాలు ఎలా పనిచేస్తాయి?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "programming_software",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_en_03",
+      "language": "en",
+      "query": "Explain third normal form in relational database normalization.",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "databases_data",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_hi_03",
+      "language": "hi",
+      "query": "संबंधपरक डेटाबेस सामान्यीकरण में तृतीय सामान्य रूप क्या होता है?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "databases_data",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_te_03",
+      "language": "te",
+      "query": "రిలేషనల్ డేటాబేస్ సాధారణీకరణలో మూడవ సాధారణ రూపాన్ని వివరించండి.",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "databases_data",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_en_04",
+      "language": "en",
+      "query": "How do you solve a quadratic equation using the quadratic formula?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "mathematics_statistics",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_hi_04",
+      "language": "hi",
+      "query": "द्विघात सूत्र का उपयोग करके द्विघात समीकरण को कैसे हल किया जाता है?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "mathematics_statistics",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_te_04",
+      "language": "te",
+      "query": "ద్విఘాత సూత్రాన్ని ఉపయోగించి ద్విఘాత సమీకరణాన్ని ఎలా సాధించాలి?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "mathematics_statistics",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_en_05",
+      "language": "en",
+      "query": "How does the TCP three-way handshake establish a reliable network connection compared to UDP?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "networking_cybersecurity",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_hi_05",
+      "language": "hi",
+      "query": "टीसीपी तीन-चरणीय हैंडशेक यूडीपी की तुलना में विश्वसनीय नेटवर्क कनेक्शन कैसे बनाता है?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "networking_cybersecurity",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_te_05",
+      "language": "te",
+      "query": "యుడిపి తో పోలిస్తే టిసిపి మూడు దశల అనుసంధానం విశ్వసనీయ నెట్‌వర్క్ కనెక్షన్‌ను ఎలా ఏర్పరుస్తుంది?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "networking_cybersecurity",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_en_06",
+      "language": "en",
+      "query": "How does an operating system handle virtual memory paging and page faults?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "operating_systems",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_hi_06",
+      "language": "hi",
+      "query": "ऑपरेटिंग सिस्टम आभासी स्मृति पेजिंग और पृष्ठ त्रुटियों को कैसे संभालता है?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "operating_systems",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_te_06",
+      "language": "te",
+      "query": "ఆపరేటింగ్ సిస్టమ్ వర్చువల్ మెమరీ పేజింగ్ మరియు పేజీ లోపాలను ఎలా నిర్వహిస్తుంది?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "operating_systems",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_en_07",
+      "language": "en",
+      "query": "How do horizontal pod autoscaling and CPU limits prevent outages in cloud clusters?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "cloud_kubernetes",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_hi_07",
+      "language": "hi",
+      "query": "क्लाउड सर्वर समूह में स्वचालित विस्तार और प्रोसेसर सीमा सेवा बंद होने से कैसे बचाती हैं?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "cloud_kubernetes",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_te_07",
+      "language": "te",
+      "query": "క్లౌడ్ సర్వర్ సమూహంలో స్వయంచాలక విస్తరణ మరియు ప్రాసెసర్ పరిమితులు సేవా అంతరాయాలను ఎలా నివారిస్తాయి?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "cloud_kubernetes",
+      "is_hard_negative": false
+    },
+    {
+      "query_id": "ood_en_08",
+      "language": "en",
+      "query": "How do you remove a stubborn computer virus infection and audit root access on a Linux server?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "operating_systems",
+      "is_hard_negative": true
+    },
+    {
+      "query_id": "ood_hi_08",
+      "language": "hi",
+      "query": "लिनक्स सर्वर में जिद्दी कंप्यूटर वायरस के संक्रमण को कैसे हटाएं और जड़ स्तर की अनुमतियों की जांच कैसे करें?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "operating_systems",
+      "is_hard_negative": true
+    },
+    {
+      "query_id": "ood_te_08",
+      "language": "te",
+      "query": "లినక్స్ సర్వర్‌లో కంప్యూటర్ వైరస్ సోకినప్పుడు దానిని ఎలా తొలగించి మూల స్థాయి అనుమతులను తనిఖీ చేయాలి?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "operating_systems",
+      "is_hard_negative": true
+    },
+    {
+      "query_id": "ood_en_09",
+      "language": "en",
+      "query": "How do you prune dead leaf nodes and rebalance branches in a binary search tree?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "programming_software",
+      "is_hard_negative": true
+    },
+    {
+      "query_id": "ood_hi_09",
+      "language": "hi",
+      "query": "द्विआधारी खोज वृक्ष में निष्क्रिय पत्ती नोड्स को कैसे हटाएं और उसकी शाखाओं को संतुलित कैसे करें?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "programming_software",
+      "is_hard_negative": true
+    },
+    {
+      "query_id": "ood_te_09",
+      "language": "te",
+      "query": "బైనరీ సెర్చ్ ట్రీలో నిరుపయోగమైన ఆకు నోడ్లను ఎలా కత్తిరించి కొమ్మలను సమతుల్యం చేయాలి?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "programming_software",
+      "is_hard_negative": true
+    },
+    {
+      "query_id": "ood_en_10",
+      "language": "en",
+      "query": "Why does the curl command fail with a host certificate verification error during an API call?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "networking_cybersecurity",
+      "is_hard_negative": true
+    },
+    {
+      "query_id": "ood_hi_10",
+      "language": "hi",
+      "query": "वेब सेवा बुलाते समय कर्ल कमांड मेजबान प्रमाणपत्र सत्यापन त्रुटि क्यों देता है?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "networking_cybersecurity",
+      "is_hard_negative": true
+    },
+    {
+      "query_id": "ood_te_10",
+      "language": "te",
+      "query": "వెబ్ సేవను పిలిచేటప్పుడు కర్ల్ కమాండ్ హోస్ట్ ధృవీకరణ పత్రం లోపం ఎందుకు చూపిస్తుంది?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "networking_cybersecurity",
+      "is_hard_negative": true
+    },
+    {
+      "query_id": "ood_en_11",
+      "language": "en",
+      "query": "How do you write idempotent seed scripts and index frequently queried field columns to spot slow queries?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "databases_data",
+      "is_hard_negative": true
+    },
+    {
+      "query_id": "ood_hi_11",
+      "language": "hi",
+      "query": "डेटाबेस में प्रारंभिक बीज डेटा स्क्रिप्ट कैसे लिखें और धीमे प्रश्नों को पहचानने के लिए मुख्य क्षेत्रों पर सूचकांक कैसे बनाएं?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "databases_data",
+      "is_hard_negative": true
+    },
+    {
+      "query_id": "ood_te_11",
+      "language": "te",
+      "query": "డేటాబేస్‌లో ప్రారంభ విత్తన డేటా స్క్రిప్ట్‌లను ఎలా రాసి నెమ్మదైన ప్రశ్నలను గుర్తించడానికి ప్రధాన క్షేత్రాలకు సూచికలు వేయాలి?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "databases_data",
+      "is_hard_negative": true
+    },
+    {
+      "query_id": "ood_en_12",
+      "language": "en",
+      "query": "How does high humidity accelerate iron rust oxidation on exposed coastal steel bridges?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "science_physics",
+      "is_hard_negative": true
+    },
+    {
+      "query_id": "ood_hi_12",
+      "language": "hi",
+      "query": "तटीय क्षेत्रों की अधिक नमी खुले लोहे के पुलों पर जंग लगने की रासायनिक क्रिया को कैसे तेज करती है?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "science_physics",
+      "is_hard_negative": true
+    },
+    {
+      "query_id": "ood_te_12",
+      "language": "te",
+      "query": "తీర ప్రాంతాల్లోని అధిక తేమ ఇనుప వంతెనలపై తుప్పు పట్టే రసాయన చర్యను ఎలా వేగవంతం చేస్తుంది?",
+      "expected_class_index": null,
+      "expected_status": "insufficient",
+      "expected_relevant_chunk_ids": [],
+      "expected_source_pages": [],
+      "domain": "science_physics",
+      "is_hard_negative": true
+    }
+  ]
+}

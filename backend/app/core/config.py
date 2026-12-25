@@ -11,6 +11,10 @@ BACKEND_DIR = Path(__file__).resolve().parents[2]
 PROJECT_ROOT = BACKEND_DIR.parent
 ENV_FILE = BACKEND_DIR / ".env"
 DEFAULT_MODEL_PATH = PROJECT_ROOT / "models" / "kisanai_efficientnet_b0_experiment_c.pth"
+DEFAULT_EMBEDDING_MODEL_DIR = (
+    PROJECT_ROOT / "models" / "embeddings" / "multilingual-e5-small"
+)
+DEFAULT_CHROMA_PERSIST_DIR = PROJECT_ROOT / "chroma_db"
 
 
 class Settings(BaseSettings):
@@ -126,6 +130,68 @@ class Settings(BaseSettings):
         if self.MODEL_PATH.is_absolute():
             return self.MODEL_PATH
         return (PROJECT_ROOT / self.MODEL_PATH).resolve()
+
+    # Phase 3 RAG retrieval: multilingual embeddings & ChromaDB configuration.
+    EMBEDDING_MODEL_NAME: str = Field(
+        default="intfloat/multilingual-e5-small",
+        description="Identifier of the multilingual embedding model.",
+    )
+    EMBEDDING_MODEL_DIR: Path = Field(
+        default=DEFAULT_EMBEDDING_MODEL_DIR,
+        description="Local directory containing downloaded embedding model weights.",
+    )
+    EMBEDDING_DIMENSION: int = Field(
+        default=384,
+        ge=1,
+        description="Expected output embedding vector dimension.",
+    )
+    EMBEDDING_DEVICE: str = Field(
+        default="auto",
+        description="Embedding device selection: 'auto', 'cuda', or 'cpu'.",
+    )
+    CHROMA_PERSIST_DIR: Path = Field(
+        default=DEFAULT_CHROMA_PERSIST_DIR,
+        description="Persistent local directory for ChromaDB storage (git-ignored).",
+    )
+    CHROMA_COLLECTION_NAME: str = Field(
+        default="kisanai_tomato_kb_curated_v1",
+        min_length=3,
+        description="ChromaDB collection storing tomato agricultural knowledge chunks.",
+    )
+    CHROMA_DISTANCE_METRIC: str = Field(
+        default="cosine",
+        description="ChromaDB HNSW vector distance metric.",
+    )
+    RETRIEVAL_TOP_K: int = Field(
+        default=5,
+        ge=1,
+        le=10,
+        description="Default number of knowledge chunks returned per query.",
+    )
+    RETRIEVAL_MAX_TOP_K: int = Field(
+        default=10,
+        ge=1,
+        le=50,
+        description="Maximum permitted top_k value for retrieval requests.",
+    )
+    RETRIEVAL_MIN_SIMILARITY: float = Field(
+        default=0.35,
+        ge=-1.0,
+        le=1.0,
+        description="Minimum cosine similarity score required to keep retrieved evidence.",
+    )
+
+    def resolved_embedding_model_dir(self) -> Path:
+        """Resolve EMBEDDING_MODEL_DIR relative to the project root when not absolute."""
+        if self.EMBEDDING_MODEL_DIR.is_absolute():
+            return self.EMBEDDING_MODEL_DIR
+        return (PROJECT_ROOT / self.EMBEDDING_MODEL_DIR).resolve()
+
+    def resolved_chroma_persist_dir(self) -> Path:
+        """Resolve CHROMA_PERSIST_DIR relative to the project root when not absolute."""
+        if self.CHROMA_PERSIST_DIR.is_absolute():
+            return self.CHROMA_PERSIST_DIR
+        return (PROJECT_ROOT / self.CHROMA_PERSIST_DIR).resolve()
 
 
 @lru_cache

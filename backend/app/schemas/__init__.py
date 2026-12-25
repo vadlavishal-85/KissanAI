@@ -11,6 +11,7 @@ from .knowledge import (
     SourceRegistry,
 )
 from .prediction import ModelMetadata, PredictionClassScore, PredictionData
+from .retrieval import RetrievalData, RetrievalRequest, RetrievedEvidence
 
 __all__ = [
     "APIResponse",
@@ -22,6 +23,9 @@ __all__ = [
     "ModelMetadata",
     "PredictionClassScore",
     "PredictionData",
+    "RetrievalData",
+    "RetrievalRequest",
+    "RetrievedEvidence",
     "SimilarDiseaseComparison",
     "SourceRecord",
     "SourceReference",
