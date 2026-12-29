@@ -11,6 +11,10 @@ AnalysisStatus = Literal[
     "evidence_retrieved",
     "insufficient_evidence",
     "unsupported_class",
+    "uncertain_prediction",
+    "abstained_prediction",
+    "out_of_domain_query",
+    "ambiguous_query",
     "empty_index",
 ]
 QuerySource = Literal["user", "default_template"]
@@ -27,7 +31,7 @@ class AnalyzeData(BaseModel):
         ...,
         description=(
             "True when the server-predicted class belongs to the supported local evidence set "
-            "{0, 1, 2, 4, 5, 7, 8}; False for classes {3, 6, 9}."
+            "{0, 1, 4, 5, 7, 8}; False for temporarily unsupported classes {2, 3, 6, 9}."
         ),
     )
     query_used: str = Field(

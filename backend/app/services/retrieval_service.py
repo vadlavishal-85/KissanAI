@@ -13,6 +13,10 @@ from .embedding_service import (
     EmbeddingServiceError,
     get_embedding_service,
 )
+from .query_ood_service import (
+    ContrastiveQueryIntentGate,
+    get_query_intent_gate,
+)
 from .vector_store import (
     ChromaVectorStore,
     VectorStoreError,
@@ -22,15 +26,18 @@ from .vector_store import (
 
 logger = logging.getLogger(__name__)
 
-# Official classes backed by approved curated local evidence vs classes without local evidence.
-SUPPORTED_EVIDENCE_CLASSES: frozenset[int] = frozenset({0, 1, 2, 4, 5, 7, 8})
-UNSUPPORTED_EVIDENCE_CLASSES: frozenset[int] = frozenset({3, 6, 9})
+# Official classes backed by approved safety-reviewed local evidence vs temporarily unsupported.
+# Class 2 (Late Blight) is temporarily unsupported after P0 safety remediation quarantined its
+# legacy chemical-bearing chunks; classes 3, 6, and 9 have zero approved local evidence chunks.
+SUPPORTED_EVIDENCE_CLASSES: frozenset[int] = frozenset({0, 1, 4, 5, 7, 8})
+UNSUPPORTED_EVIDENCE_CLASSES: frozenset[int] = frozenset({2, 3, 6, 9})
 
 RETRIEVAL_DISCLAIMER = (
     "Similarity scores reflect vector closeness between the query and indexed source "
     "chunks, not factual confidence or a confirmed disease diagnosis. Do not treat a "
     "model prediction or retrieved excerpt alone as a verified field recommendation. "
-    "Vector retrieval alone does not fully reject out-of-domain queries."
+    "Vector retrieval alone does not fully reject out-of-domain queries, and deterministic "
+    "content-safety filtering does not replace human review or current regulatory verification."
 )
 
 
@@ -55,6 +62,7 @@ def retrieve_evidence(
     embedding_service: Optional[EmbeddingService] = None,
     vector_store: Optional[ChromaVectorStore] = None,
     min_similarity: Optional[float] = None,
+    intent_gate: Optional[ContrastiveQueryIntentGate] = None,
 ) -> RetrievalData:
     """Embed query, search ChromaDB with optional class filter, and filter by similarity."""
     if request.top_k > settings.RETRIEVAL_MAX_TOP_K:
@@ -146,6 +154,47 @@ def retrieve_evidence(
             status_code=500,
         ) from exc
 
+    # Phase 4.5 Step 5: Layered multilingual OOD/intent gate (runs independently of class_index).
+    # Automatically active for real E5 embeddings; skipped only for synthetic injected
+    # basis-vector encoders unless an explicit `intent_gate` is passed in tests.
+    query_intent_status = "not_evaluated"
+    query_intent_score: Optional[float] = None
+    should_run_intent = settings.QUERY_OOD_FILTER_ENABLED and (
+        intent_gate is not None or embedder._injected_encoder is None
+    )
+    if should_run_intent:
+        active_gate = intent_gate if intent_gate is not None else get_query_intent_gate()
+        try:
+            intent_res = active_gate.evaluate(query_embedding=query_embedding, embedder=embedder)
+        except Exception as exc:
+            logger.exception("Unexpected error evaluating query intent.")
+            raise RetrievalServiceError(
+                "An unexpected error occurred while validating query domain relevance.",
+                status_code=500,
+            ) from exc
+
+        query_intent_status = intent_res.status
+        query_intent_score = intent_res.intent_score
+        if intent_res.status in ("out_of_domain", "ambiguous"):
+            return RetrievalData(
+                query=request.query,
+                class_index=request.class_index,
+                class_name=class_name,
+                results=[],
+                result_count=0,
+                evidence_status="insufficient",
+                message=intent_res.message
+                or "Query could not be verified as tomato agriculture related.",
+                embedding_model=embedder.model_name,
+                collection_name=store.collection_name,
+                distance_metric=store.distance_metric,
+                min_similarity=threshold,
+                query_intent_status=intent_res.status,
+                query_intent_score=intent_res.intent_score,
+                relevance_status="low_relevance",
+                disclaimer=RETRIEVAL_DISCLAIMER,
+            )
+
     try:
         hits = store.query(
             query_embedding=query_embedding,
@@ -195,10 +244,8 @@ def retrieve_evidence(
     if not results:
         if request.class_index is not None:
             msg = (
-                f"Insufficient relevant evidence found for class {request.class_index} "
-                f"({class_name}) meeting minimum similarity {threshold:.2f}. "
-                "Some classes (such as Leaf Mold and Target Spot) currently have no local "
-                "indexed document chunks."
+                f"Insufficient relevant evidence found for supported class {request.class_index} "
+                f"({class_name}) meeting minimum similarity {threshold:.2f}."
             )
         else:
             msg = (
@@ -217,6 +264,9 @@ def retrieve_evidence(
             collection_name=store.collection_name,
             distance_metric=store.distance_metric,
             min_similarity=threshold,
+            query_intent_status=query_intent_status,
+            query_intent_score=query_intent_score,
+            relevance_status="low_relevance",
             disclaimer=RETRIEVAL_DISCLAIMER,
         )
 
@@ -232,5 +282,8 @@ def retrieve_evidence(
         collection_name=store.collection_name,
         distance_metric=store.distance_metric,
         min_similarity=threshold,
+        query_intent_status=query_intent_status,
+        query_intent_score=query_intent_score,
+        relevance_status="relevant",
         disclaimer=RETRIEVAL_DISCLAIMER,
     )

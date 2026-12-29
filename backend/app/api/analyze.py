@@ -23,8 +23,9 @@ router = APIRouter(tags=["Analysis"])
     description=(
         "Validates the uploaded tomato leaf image, runs EfficientNet-B0 (Experiment C) "
         "classification, checks whether the server-predicted class has approved local "
-        "evidence ({0, 1, 2, 4, 5, 7, 8}), and retrieves class-scoped evidence chunks "
-        "from the curated ChromaDB collection. Clients cannot override the predicted "
+        "evidence ({0, 1, 4, 5, 7, 8}; classes {2, 3, 6, 9} are temporarily unsupported), "
+        "and retrieves class-scoped evidence chunks "
+        "from the safety-approved ChromaDB collection. Clients cannot override the predicted "
         "class index used for retrieval. Class filtering does not fully prevent "
         "out-of-domain queries. No LLM advice or pesticide dosage is generated."
     ),

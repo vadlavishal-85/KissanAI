@@ -7,6 +7,8 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from ..models.efficientnet_classifier import CLASS_NAMES
 
 EvidenceStatus = Literal["sufficient", "insufficient", "empty_index"]
+QueryIntentStatus = Literal["in_domain", "out_of_domain", "ambiguous", "not_evaluated"]
+RelevanceStatus = Literal["relevant", "low_relevance", "not_evaluated"]
 
 
 class RetrievalRequest(BaseModel):
@@ -114,6 +116,18 @@ class RetrievalData(BaseModel):
     distance_metric: str = Field(..., description="Vector distance metric used.")
     min_similarity: float = Field(
         ..., description="Minimum cosine similarity threshold applied."
+    )
+    query_intent_status: QueryIntentStatus = Field(
+        default="not_evaluated",
+        description="Independent agricultural-intent classification of the query.",
+    )
+    query_intent_score: Optional[float] = Field(
+        default=None,
+        description="Contrastive (pos - neg) anchor margin; NOT a calibrated probability.",
+    )
+    relevance_status: RelevanceStatus = Field(
+        default="not_evaluated",
+        description="Whether retrieved evidence met minimum similarity/relevance checks.",
     )
     disclaimer: str = Field(
         ...,

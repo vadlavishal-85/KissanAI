@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0.0",
+  "review_name": "kisanai_phase4_step3_candidate_safety_review_v1",
+  "total_candidates_reviewed": 11,
+  "passed_deterministic_filter": 11,
+  "failed_deterministic_filter": 0,
+  "chemical_exclusions_documented": [
+    "TNAU tomato_diseases_8.html (Class 2): all chemical fungicide spray schedules and unverified 'RH is < 90%' inequality excluded.",
+    "Cornell & UMN Late Blight pages (Class 2): all protective/systemic fungicide lists excluded.",
+    "Cornell & UMN Leaf Mold pages (Class 3): all biofungicide/fungicide mentions and bleach dilution ratio excluded.",
+    "UF/IFAS PP351 (Class 6): all US fungicide options (e.g., protectant/strobilurin/FRAC resistance spray schedules) excluded.",
+    "TNAU tomato_diseases_11.html (Class 0, future lead): Streptocycline antibiotic mention explicitly excluded."
+  ],
+  "results": [
+    {
+      "candidate_id": "cand_cls2_01_diag",
+      "class_index": 2,
+      "evidence_category": "diagnostic",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "validator_reasons": [
+        "No prohibited/restricted chemicals, pesticide dosages, or off-crop treatment contamination detected; contains diagnostic symptoms/biology/epidemiology content."
+      ],
+      "human_review_required": true,
+      "regulatory_verification_note": "Content-safety filter only; NOT a legal CIB&RC verification."
+    },
+    {
+      "candidate_id": "cand_cls2_02_env_diff",
+      "class_index": 2,
+      "evidence_category": "diagnostic_differential",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "validator_reasons": [
+        "No prohibited/restricted chemicals, pesticide dosages, or off-crop treatment contamination detected; contains diagnostic symptoms/biology/epidemiology content."
+      ],
+      "human_review_required": true,
+      "regulatory_verification_note": "Content-safety filter only; NOT a legal CIB&RC verification."
+    },
+    {
+      "candidate_id": "cand_cls2_03_cultural",
+      "class_index": 2,
+      "evidence_category": "cultural_management",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "validator_reasons": [
+        "No prohibited/restricted chemicals, pesticide dosages, or off-crop treatment contamination detected; contains diagnostic symptoms/biology/epidemiology content."
+      ],
+      "human_review_required": true,
+      "regulatory_verification_note": "Content-safety filter only; NOT a legal CIB&RC verification."
+    },
+    {
+      "candidate_id": "cand_cls3_01_diag",
+      "class_index": 3,
+      "evidence_category": "diagnostic",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "validator_reasons": [
+        "No prohibited/restricted chemicals, pesticide dosages, or off-crop treatment contamination detected; contains diagnostic symptoms/biology/epidemiology content."
+      ],
+      "human_review_required": true,
+      "regulatory_verification_note": "Content-safety filter only; NOT a legal CIB&RC verification."
+    },
+    {
+      "candidate_id": "cand_cls3_02_env_diff",
+      "class_index": 3,
+      "evidence_category": "diagnostic_differential",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "validator_reasons": [
+        "No prohibited/restricted chemicals, pesticide dosages, or off-crop treatment contamination detected; contains diagnostic symptoms/biology/epidemiology content."
+      ],
+      "human_review_required": true,
+      "regulatory_verification_note": "Content-safety filter only; NOT a legal CIB&RC verification."
+    },
+    {
+      "candidate_id": "cand_cls3_03_cultural",
+      "class_index": 3,
+      "evidence_category": "cultural_management",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "validator_reasons": [
+        "No prohibited/restricted chemicals, pesticide dosages, or off-crop treatment contamination detected; contains diagnostic symptoms/biology/epidemiology content."
+      ],
+      "human_review_required": true,
+      "regulatory_verification_note": "Content-safety filter only; NOT a legal CIB&RC verification."
+    },
+    {
+      "candidate_id": "cand_cls6_01_diag",
+      "class_index": 6,
+      "evidence_category": "diagnostic",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "validator_reasons": [
+        "No prohibited/restricted chemicals, pesticide dosages, or off-crop treatment contamination detected; contains diagnostic symptoms/biology/epidemiology content."
+      ],
+      "human_review_required": true,
+      "regulatory_verification_note": "Content-safety filter only; NOT a legal CIB&RC verification."
+    },
+    {
+      "candidate_id": "cand_cls6_02_env_diff",
+      "class_index": 6,
+      "evidence_category": "diagnostic_differential",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "validator_reasons": [
+        "No prohibited/restricted chemicals, pesticide dosages, or off-crop treatment contamination detected; contains diagnostic symptoms/biology/epidemiology content."
+      ],
+      "human_review_required": true,
+      "regulatory_verification_note": "Content-safety filter only; NOT a legal CIB&RC verification."
+    },
+    {
+      "candidate_id": "cand_cls6_03_cultural",
+      "class_index": 6,
+      "evidence_category": "cultural_management",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "validator_reasons": [
+        "No prohibited/restricted chemicals, pesticide dosages, or off-crop treatment contamination detected; contains diagnostic symptoms/biology/epidemiology content."
+      ],
+      "human_review_required": true,
+      "regulatory_verification_note": "Content-safety filter only; NOT a legal CIB&RC verification."
+    },
+    {
+      "candidate_id": "cand_cls9_01_morphology",
+      "class_index": 9,
+      "evidence_category": "morphology_baseline",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "validator_reasons": [
+        "No prohibited/restricted chemicals, pesticide dosages, or off-crop treatment contamination detected; contains diagnostic symptoms/biology/epidemiology content."
+      ],
+      "human_review_required": true,
+      "regulatory_verification_note": "Content-safety filter only; NOT a legal CIB&RC verification."
+    },
+    {
+      "candidate_id": "cand_cls9_02_visual_limits",
+      "class_index": 9,
+      "evidence_category": "diagnostic_limitation",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "validator_reasons": [
+        "No prohibited/restricted chemicals, pesticide dosages, or off-crop treatment contamination detected; contains diagnostic symptoms/biology/epidemiology content."
+      ],
+      "human_review_required": true,
+      "regulatory_verification_note": "Content-safety filter only; NOT a legal CIB&RC verification."
+    }
+  ]
+}

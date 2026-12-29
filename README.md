@@ -20,7 +20,7 @@ KisanAI is an academic Generative AI project aimed at helping farmers diagnose p
 
 The initial image classification scope focuses on **tomato disease detection** using **EfficientNet-B0**.
 
-> **Current status:** **Phase 1 — Backend Foundation Only.** No model training, datasets, RAG pipelines, ChromaDB integration, LLM calls, or frontend development have been implemented yet.
+> **Current status:** **Phase 4, Step 2B — Safety-Reviewed Production Evidence Collection Active.** EfficientNet-B0 inference (`POST /api/v1/predict`), RAG evidence retrieval (`POST /api/v1/retrieve`), and unified image-to-evidence analysis (`POST /api/v1/analyze`) are implemented. LLM advisory generation and frontend development are not yet implemented.
 
 ---
 
@@ -178,19 +178,21 @@ While the FastAPI server is running, open:
 
 ## 9. Current Development Phase
 
-**Phase 1 — Backend Foundation and Project Setup** *(Completed)*
+**Phase 4, Step 2B — Safety-Reviewed Production Evidence Collection**
 
-Scope delivered in Phase 1:
-- Standard project folder structure and `.gitignore`.
-- Python virtual environment (`.venv`) with core backend dependencies installed.
-- Pydantic Settings configuration and `.env.example` template.
-- FastAPI application initialization, CORS configuration, router registration, and standardized exception handling.
-- Reusable Pydantic schemas (`HealthResponse`, `ErrorResponse`, `APIResponse`).
-- Initial `GET /` and `GET /api/health` endpoints.
-- Automated `pytest` suite covering root, health, OpenAPI/docs availability, and error handling.
-- Git repository connected to GitHub on `main`.
+### Production Evidence Collection & Safety Status
 
-> **Explicitly excluded from Phase 1:** Model training, dataset downloads, RAG implementation, ChromaDB setup, LLM API calls, frontend/React setup, and cloud deployment.
+- **Active production ChromaDB collection:** `kisanai_tomato_kb_safe_v2` (**8** approved diagnostic and cultural-IPM chunks).
+- **Retained non-production collections (audit & rollback investigation only — do NOT use for production retrieval):**
+  - `kisanai_tomato_kb` (`128` records — original uncurated document index)
+  - `kisanai_tomato_kb_curated_v1` (`18` records — superseded because 10 chunks contain historical/unverified/banned chemical recommendations)
+- **Classifier classes vs evidence-supported classes:** EfficientNet-B0 continues to output all **10** official tomato classes (`0–9`). Production evidence retrieval currently supports **6** classes:
+  - **Supported:** `{0, 1, 4, 5, 7, 8}` (Bacterial Spot, Early Blight, Septoria Leaf Spot, Two-Spotted Spider Mite, Tomato Yellow Leaf Curl Virus, Tomato Mosaic Virus)
+  - **Temporarily unsupported (return `insufficient`):** `{2, 3, 6, 9}` (Late Blight — quarantined pending clean non-chemical evidence; Leaf Mold, Target Spot, and Healthy — no approved local evidence yet)
+- **Coverage & safety limitations:** Retrieval coverage is intentionally limited to **8** clean chunks until additional verified, non-chemical/label-checked evidence is added. Deterministic content-safety filtering prevents known prohibited/restricted pesticides, antibiotics, and dosage patterns from entering `safe_v2`, but is **not** a substitute for human review, real-world diagnostic validation, or current Indian CIB&RC regulatory verification. No silent fallback to older collections is permitted if `kisanai_tomato_kb_safe_v2` is unavailable.
+- **Pre-inference image-quality screening (Phase 4.5, Step 2):** Both `POST /api/v1/predict` and `POST /api/v1/analyze` now run deterministic OpenCV/NumPy checks (`backend/app/services/image_quality_service.py`) before EfficientNet-B0 inference and retrieval to reject blank/solid/near-uniform images, extreme under/overexposure, and severe blur (`HTTP 422`). Thresholds are **provisional** (calibrated on synthetic images only; zero real tomato field images exist in `data/`). This is **not** a tomato-vs-non-tomato image-domain classifier.
+
+> **Historical note:** Phase 1 originally established the FastAPI backend foundation; Phases 2–3 added EfficientNet-B0 inference, the knowledge-base pipeline, multilingual E5 embeddings (`intfloat/multilingual-e5-small`), ChromaDB retrieval, and `POST /api/v1/analyze`. LLM advisory generation, BHASHINI/translation integration, React frontend, and cloud deployment remain upcoming.
 
 ---
 

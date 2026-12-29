@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240" height="120" role="img" aria-label="KisanAI Smart Agricultural Advisory">
+  <defs>
+    <linearGradient id="kaSun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="kaHill1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4caf50"/>
+      <stop offset="100%" stop-color="#1b5e20"/>
+    </linearGradient>
+    <linearGradient id="kaHill2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8bc34a"/>
+      <stop offset="100%" stop-color="#2e7d32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Emblem arc framing sky & fields -->
+  <path d="M56 62 A64 64 0 0 1 184 62" fill="none" stroke="#1b5e20" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Warm sun -->
+  <circle cx="120" cy="48" r="19" fill="url(#kaSun)"/>
+
+  <!-- Rolling agricultural hills -->
+  <clipPath id="kaClip">
+    <circle cx="120" cy="60" r="52"/>
+  </clipPath>
+  <g clip-path="url(#kaClip)">
+    <path d="M64 64 Q100 40 144 58 Q162 64 180 56 L180 76 L64 76 Z" fill="url(#kaHill2)"/>
+    <path d="M64 68 Q112 46 178 66 L178 78 L64 78 Z" fill="url(#kaHill1)"/>
+    <!-- Crop furrow lines -->
+    <path d="M88 73 Q120 58 156 72" fill="none" stroke="#c5e1a5" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+    <path d="M104 75 Q132 63 166 74" fill="none" stroke="#c5e1a5" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- Minimal tractor silhouette -->
+  <g transform="translate(107, 41)" fill="#14532d">
+    <rect x="6" y="4" width="9" height="6" rx="1.5"/>
+    <rect x="2" y="8" width="16" height="5" rx="1.5"/>
+    <circle cx="5" cy="14" r="4" fill="#14532d"/>
+    <circle cx="5" cy="14" r="1.6" fill="#fde047"/>
+    <circle cx="16" cy="15" r="2.6" fill="#14532d"/>
+    <rect x="15" y="1" width="1.8" height="7" rx="0.8"/>
+  </g>
+
+  <!-- Left & right leaves -->
+  <path d="M56 64 C40 50 40 34 50 26 C58 38 62 50 62 64 Z" fill="#689f38"/>
+  <path d="M62 64 C52 52 52 40 58 30" fill="none" stroke="#e8f5e9" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M184 64 C200 50 200 34 190 26 C182 38 178 50 178 64 Z" fill="#2e7d32"/>
+  <path d="M178 64 C188 52 188 40 182 30" fill="none" stroke="#e8f5e9" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Small tomato accent -->
+  <circle cx="72" cy="59" r="5" fill="#dc2626"/>
+  <path d="M70 54 Q72 52 74 54" fill="none" stroke="#166534" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Wordmark -->
+  <text x="120" y="96" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.5">
+    <tspan fill="#166534">Kisan</tspan><tspan fill="#d97706">AI</tspan>
+  </text>
+
+  <!-- Subtitle -->
+  <text x="120" y="112" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#1f3b28">
+    Smart Agricultural Advisory
+  </text>
+</svg>

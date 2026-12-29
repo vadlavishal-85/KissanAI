@@ -113,6 +113,7 @@ class EfficientNetTomatoClassifier:
         self.architecture: str = settings.MODEL_ARCHITECTURE
         self.experiment: str = settings.MODEL_EXPERIMENT
         self.best_epoch: Optional[int] = None
+        self.calibration_metadata: Dict[str, Any] = {}
         self.transform = build_inference_transform(self.image_size)
         self._inference_lock = threading.Lock()
         self.model = self._load_model()
@@ -169,6 +170,15 @@ class EfficientNetTomatoClassifier:
         self._validate_checkpoint_metadata(checkpoint)
         best_epoch = checkpoint.get("best_epoch")
         self.best_epoch = int(best_epoch) if best_epoch is not None else None
+        # Capture calibration metadata only if genuinely present (Experiment C has none).
+        raw_temp = checkpoint.get("temperature")
+        if raw_temp is not None and checkpoint.get("is_calibrated") is True:
+            self.calibration_metadata = {
+                "is_calibrated": True,
+                "temperature": float(raw_temp),
+            }
+        else:
+            self.calibration_metadata = {}
 
         state_dict = checkpoint["model_state_dict"]
         if not isinstance(state_dict, dict):
@@ -230,6 +240,8 @@ class EfficientNetTomatoClassifier:
         return {
             "prediction": top_predictions[0],
             "top_predictions": top_predictions,
+            "all_probabilities": [float(p) for p in probabilities.tolist()],
+            "calibration_metadata": dict(self.calibration_metadata),
             "model": {
                 "architecture": self.architecture,
                 "experiment": self.experiment,

@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_name": "kisanai_candidate_evidence_unsupported_classes_v1",
+  "status": "candidate_not_active_in_production",
+  "notes": "Original concise paraphrased evidence summaries for currently unsupported classes {2, 3, 6, 9}. ZERO chemical dosages, spray schedules, antibiotics, or copied copyrighted passages. NOT indexed into ChromaDB and NOT enabled in production.",
+  "candidates": [
+    {
+      "candidate_id": "cand_cls2_01_diag",
+      "class_index": 2,
+      "class_name": "Tomato___Late_blight",
+      "disease_name": "Late Blight",
+      "evidence_category": "diagnostic",
+      "summary": "Tomato late blight is caused by the oomycete water mold Phytophthora infestans, not a true fungus. Unlike diseases restricted to older lower leaves, it can strike young and mature foliage, stems, and fruits simultaneously. Infected leaves develop irregular, water-soaked, dark brown to purplish-black lesions without concentric rings. During humid or wet weather, a white, cottony sporulating mold often appears along lesion margins on the leaf underside, while fruits can develop firm dark brown greasy lesions that progress to rot.",
+      "source_refs": [
+        {"candidate_source_id": "cand_src_tnau_late_blight_web", "section_or_page": "Symptoms"},
+        {"candidate_source_id": "cand_src_cornell_late_blight_web", "section_or_page": "Symptoms"}
+      ],
+      "verification_status": "requires_human_review",
+      "licensing_status": "original_paraphrase_citation_only",
+      "safety_review_status": "pending_automated_and_human_review",
+      "uncertainty_or_limitation": "Cornell page summary reviewed via search; verify full HTML text before activation."
+    },
+    {
+      "candidate_id": "cand_cls2_02_env_diff",
+      "class_index": 2,
+      "class_name": "Tomato___Late_blight",
+      "disease_name": "Late Blight",
+      "evidence_category": "diagnostic_differential",
+      "summary": "Late blight spreads rapidly via wind-borne sporangia under cool, wet, foggy, or high-dew weather (TNAU reports 18-22 C as optimal for sporulation). To distinguish it from Early Blight (Alternaria solani): Early Blight typically starts on older lower leaves, expands slowly over weeks, produces dark lesions with concentric bull's-eye rings, and lacks white underside mold; Late Blight can appear anywhere in the canopy, lacks concentric rings, may show white underside sporulation in humidity, and can collapse plants within days.",
+      "source_refs": [
+        {"candidate_source_id": "cand_src_tnau_late_blight_web", "section_or_page": "Favourable conditions"},
+        {"candidate_source_id": "cand_src_cornell_late_blight_web", "section_or_page": "Disease cycle"}
+      ],
+      "verification_status": "requires_human_review",
+      "licensing_status": "original_paraphrase_citation_only",
+      "safety_review_status": "pending_automated_and_human_review",
+      "uncertainty_or_limitation": "TNAU web prints 'RH is < 90%' inequality, which was intentionally omitted pending primary-literature cross-check."
+    },
+    {
+      "candidate_id": "cand_cls2_03_cultural",
+      "class_index": 2,
+      "class_name": "Tomato___Late_blight",
+      "disease_name": "Late Blight",
+      "evidence_category": "cultural_management",
+      "summary": "Non-chemical late blight management focuses on reducing initial inoculum and leaf wetness: inspect transplants before planting to ensure they are disease-free; eliminate infected crop debris, volunteer tomato plants, and potato cull piles or volunteers; promptly remove and destroy isolated infected plants to slow spore spread; rotate with non-host crops; maintain good drainage and adequate spacing for airflow; and favor drip or base watering over overhead watering. Consult a local KVK or agricultural university for currently adapted resistant varieties.",
+      "source_refs": [
+        {"candidate_source_id": "cand_src_tnau_late_blight_web", "section_or_page": "IDM (cultural practices only)"},
+        {"candidate_source_id": "cand_src_cornell_late_blight_web", "section_or_page": "Cultural management"},
+        {"candidate_source_id": "cand_src_umn_late_blight_web", "section_or_page": "Cultural management"}
+      ],
+      "verification_status": "requires_human_review",
+      "licensing_status": "original_paraphrase_citation_only",
+      "safety_review_status": "pending_automated_and_human_review",
+      "uncertainty_or_limitation": "All chemical treatments from source documents are excluded. Verify local resistant-variety lineages with Indian KVK/ICAR."
+    },
+    {
+      "candidate_id": "cand_cls3_01_diag",
+      "class_index": 3,
+      "class_name": "Tomato___Leaf_Mold",
+      "disease_name": "Leaf Mold",
+      "evidence_category": "diagnostic",
+      "summary": "Tomato leaf mold is caused by the fungal pathogen Passalora fulva (syn. Fulvia fulva, Cladosporium fulvum) and primarily affects foliage, especially in polyhouses, greenhouses, and high tunnels. Symptoms usually begin on older lower leaves as pale greenish-yellow spots with indefinite borders on the upper surface. Directly beneath those spots on the lower leaf surface develops a characteristic velvety olive-green to brown mold mass of spores. In severe epidemics, blossoms may blacken and drop, and fruit stem ends can develop dry, sunken, leathery dark lesions.",
+      "source_refs": [
+        {"candidate_source_id": "cand_src_cornell_leaf_mold_web", "section_or_page": "Causal agent, Symptoms"},
+        {"candidate_source_id": "cand_src_umn_leaf_mold_web", "section_or_page": "Identification"}
+      ],
+      "verification_status": "requires_human_review",
+      "licensing_status": "original_paraphrase_citation_only",
+      "safety_review_status": "pending_automated_and_human_review",
+      "uncertainty_or_limitation": "Based on US extension sources; Indian protected-cultivation verification from ICAR/SAU is still needed."
+    },
+    {
+      "candidate_id": "cand_cls3_02_env_diff",
+      "class_index": 3,
+      "class_name": "Tomato___Leaf_Mold",
+      "disease_name": "Leaf Mold",
+      "evidence_category": "diagnostic_differential",
+      "summary": "Leaf mold is strongly favored by relative humidity at or above 85% and moderate temperatures (around 21-24 C), making enclosed protected structures much higher risk than open fields. It survives on infected debris, structures, and occasionally contaminated seed, and spores enter through stomata on the lower leaf surface. Unlike Early Blight and Septoria Leaf Spot, Leaf Mold produces velvety olive-green spore growth beneath diffuse yellow upper-leaf spots rather than concentric bull's-eye rings or tiny black fruiting bodies in gray-centered spots.",
+      "source_refs": [
+        {"candidate_source_id": "cand_src_umn_leaf_mold_web", "section_or_page": "Biology"},
+        {"candidate_source_id": "cand_src_cornell_leaf_mold_web", "section_or_page": "Introduction, Symptoms"}
+      ],
+      "verification_status": "requires_human_review",
+      "licensing_status": "original_paraphrase_citation_only",
+      "safety_review_status": "pending_automated_and_human_review",
+      "uncertainty_or_limitation": "Exact Indian publication date and protected-structure temperature ranges require local validation."
+    },
+    {
+      "candidate_id": "cand_cls3_03_cultural",
+      "class_index": 3,
+      "class_name": "Tomato___Leaf_Mold",
+      "disease_name": "Leaf Mold",
+      "evidence_category": "cultural_management",
+      "summary": "Cultural management in greenhouses, polyhouses, and high tunnels centers on lowering relative humidity and leaf wetness: increase ventilation using vents, exhaust fans, or rolled-up side walls; keep night temperatures slightly warmer than outside air where heated to minimize condensation; space plants adequately and stake, train, or prune lower foliage to improve airflow; water at the base or use drip lines rather than wetting leaves; remove infected plant debris after harvest; and clean stakes, trellises, and tools using approved extension sanitation protocols. Note that host resistance can be overcome by different pathogen races (12 races noted by UMN), so combine cultivar selection with humidity control.",
+      "source_refs": [
+        {"candidate_source_id": "cand_src_umn_leaf_mold_web", "section_or_page": "Managing tomato leaf mold"}
+      ],
+      "verification_status": "requires_human_review",
+      "licensing_status": "original_paraphrase_citation_only",
+      "safety_review_status": "pending_automated_and_human_review",
+      "uncertainty_or_limitation": "US extension sanitation guidance; chemical/bleach dilution ratios and fungicide options intentionally excluded."
+    },
+    {
+      "candidate_id": "cand_cls6_01_diag",
+      "class_index": 6,
+      "class_name": "Tomato___Target_Spot",
+      "disease_name": "Target Spot",
+      "evidence_category": "diagnostic",
+      "summary": "Target spot of tomato is caused by the fungal pathogen Corynespora cassiicola, which has a broad host range across many plant species. Foliar infections often start inside dense inner canopies as small dark brown pinpoint spots that expand into circular brown lesions with light brown-to-gray centers and dark outer concentric rings, sometimes surrounded by diffuse yellowing. On tomato fruits, early small brown sunken flecks can enlarge into deeply pitted lesions, frequently showing characteristic X- or star-shaped cracking during ripening.",
+      "source_refs": [
+        {"candidate_source_id": "cand_src_uf_ifas_pp351", "section_or_page": "Introduction, Symptoms"}
+      ],
+      "verification_status": "requires_human_review",
+      "licensing_status": "original_paraphrase_citation_only",
+      "safety_review_status": "pending_automated_and_human_review",
+      "uncertainty_or_limitation": "UF/IFAS PP351 (Nov 2019) reflects Florida US conditions; Indian regional prevalence and verified open-access ICAR/SAU bulletin still required."
+    },
+    {
+      "candidate_id": "cand_cls6_02_env_diff",
+      "class_index": 6,
+      "class_name": "Tomato___Target_Spot",
+      "disease_name": "Target Spot",
+      "evidence_category": "diagnostic_differential",
+      "summary": "Target spot is favored by warm, humid conditions (roughly 28-32 C reported by UF/IFAS PP351) and prolonged leaf wetness (16-44 hours). Visually, early pinpoint lesions can resemble Bacterial Spot, while enlarging ringed lesions closely mimic Early Blight; inner-canopy onset and deeply pitted fruit lesions with X- or star-shaped cracking help distinguish Target Spot, whereas Septoria Leaf Spot produces much smaller gray-centered leaf spots with tiny black pycnidia and rarely damages fruit. Because field symptoms overlap heavily, laboratory confirmation is recommended before targeted interventions.",
+      "source_refs": [
+        {"candidate_source_id": "cand_src_uf_ifas_pp351", "section_or_page": "Symptoms, Epidemiology"}
+      ],
+      "verification_status": "requires_human_review",
+      "licensing_status": "original_paraphrase_citation_only",
+      "safety_review_status": "pending_automated_and_human_review",
+      "uncertainty_or_limitation": "Temperature range varies slightly across US extension guides (20-28 C vs 28-32 C); regional Indian epidemiology unverified."
+    },
+    {
+      "candidate_id": "cand_cls6_03_cultural",
+      "class_index": 6,
+      "class_name": "Tomato___Target_Spot",
+      "disease_name": "Target Spot",
+      "evidence_category": "cultural_management",
+      "summary": "Because commercial host resistance to target spot is limited, cultural prevention focuses on reducing inoculum and canopy humidity: remove and destroy post-harvest crop residue and volunteer tomato plants; eliminate nightshade (solanaceous) weed hosts; inspect seedlings carefully before transplanting; rotate fields away from solanaceous crops and avoid planting downwind of older infected tomato plots; maintain appropriate plant and row spacing for airflow; avoid excessive nitrogen fertilization that promotes overly dense foliage; and prune lower older leaves to shorten leaf-wetness duration.",
+      "source_refs": [
+        {"candidate_source_id": "cand_src_uf_ifas_pp351", "section_or_page": "Management (sanitation and cultural practices)"}
+      ],
+      "verification_status": "requires_human_review",
+      "licensing_status": "original_paraphrase_citation_only",
+      "safety_review_status": "pending_automated_and_human_review",
+      "uncertainty_or_limitation": "All US fungicide and FRAC-resistance chemical schedules in PP351 are strictly excluded pending Indian regulatory verification."
+    },
+    {
+      "candidate_id": "cand_cls9_01_morphology",
+      "class_index": 9,
+      "class_name": "Tomato___healthy",
+      "disease_name": "Healthy",
+      "evidence_category": "morphology_baseline",
+      "summary": "Standard botanical descriptors for tomato (IPGRI 1996, former genus Lycopersicon) characterize normal plants using standardized stem, leaf, and fruit traits: stems vary in internode length and pubescence density (sparse to dense); standard healthy leaves are compound and dissected along a central axis, exhibiting normal cultivar-specific attitude (semi-erect, horizontal, or drooping) and leaf type (such as standard or potato-leaf type); fruits exhibit cultivar-consistent predominant shape and uniform unripe/ripe external coloration without abnormal blotches or necrotic pitting.",
+      "source_refs": [
+        {"candidate_source_id": "cand_src_ipgri_tomato_descriptors_1996", "section_or_page": "Stem, Leaf, and Fruit descriptors"}
+      ],
+      "verification_status": "requires_human_review",
+      "licensing_status": "original_paraphrase_citation_only",
+      "safety_review_status": "pending_automated_and_human_review",
+      "uncertainty_or_limitation": "IPGRI 1996 defines taxonomic characterization across diverse cultivars, not field-pathology health certification. Exact PDF copyright page must be inspected before mirroring."
+    },
+    {
+      "candidate_id": "cand_cls9_02_visual_limits",
+      "class_index": 9,
+      "class_name": "Tomato___healthy",
+      "disease_name": "Healthy",
+      "evidence_category": "diagnostic_limitation",
+      "summary": "When inspecting foliage for deviations from a normal healthy state, check for abnormal yellowing (chlorosis), necrotic spots or rings, mottling, unusual leaf curling or cupping, stippling or webbing on leaf undersides, and stem/fruit lesions. However, absence of visible foliar symptoms in a single leaf photograph does NOT prove that a tomato plant is completely disease-free or stress-free: early latent infections, soil-borne vascular wilts, root-knot nematodes, nutrient deficiencies, and unmodeled diseases may not be visible on one leaf surface. Continue routine scouting of upper and lower leaves and consult a KVK or agricultural expert if stress develops.",
+      "source_refs": [
+        {"candidate_source_id": "cand_src_ipgri_tomato_descriptors_1996", "section_or_page": "Leaf descriptors"},
+        {"candidate_source_id": "cand_src_niphm_aesa_cultural_2014", "section_or_page": "Pages 26-29 routine AESA scouting caveat"}
+      ],
+      "verification_status": "requires_human_review",
+      "licensing_status": "original_paraphrase_citation_only",
+      "safety_review_status": "pending_automated_and_human_review",
+      "uncertainty_or_limitation": "Explicit healthy-leaf visual reference verified against IPGRI morphology + general scouting practice; still benefits from an authoritative Indian ICAR vegetative-description sheet."
+    }
+  ]
+}

@@ -15,6 +15,16 @@ from ..models.efficientnet_classifier import (
     get_classifier,
 )
 from ..schemas.prediction import ModelMetadata, PredictionClassScore, PredictionData
+from .image_domain_service import (
+    DomainModelError,
+    ImageDomainValidationError,
+    validate_tomato_leaf_domain,
+)
+from .image_quality_service import ImageQualityValidationError, validate_image_quality
+from .prediction_uncertainty_service import (
+    InvalidProbabilityDistributionError,
+    evaluate_prediction_uncertainty,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -72,12 +82,12 @@ def _validate_upload_metadata(
         )
 
 
-def validate_and_load_image(
+def _decode_image_with_mode(
     file_bytes: bytes,
     filename: Optional[str] = None,
     content_type: Optional[str] = None,
-) -> Image.Image:
-    """Validate uploaded bytes and safely decode them into an RGB Pillow image."""
+) -> tuple[Image.Image, str]:
+    """Validate uploaded bytes and decode into an RGB Pillow image plus original mode."""
     if not file_bytes:
         raise ImageValidationError("Uploaded image file is empty.", status_code=400)
 
@@ -119,10 +129,11 @@ def validate_and_load_image(
                 )
             probe.verify()
 
-        # Second pass: reopen and decode pixel data into RGB mode.
+        # Second pass: reopen and decode pixel data into RGB mode while preserving original mode.
         with Image.open(io.BytesIO(file_bytes)) as decoded:
             decoded.load()
-            return decoded.convert("RGB")
+            original_mode = decoded.mode
+            return decoded.convert("RGB"), original_mode
     except ImageValidationError:
         raise
     except Image.DecompressionBombError as exc:
@@ -137,17 +148,86 @@ def validate_and_load_image(
         ) from exc
 
 
+def validate_and_load_image(
+    file_bytes: bytes,
+    filename: Optional[str] = None,
+    content_type: Optional[str] = None,
+) -> Image.Image:
+    """Validate uploaded bytes and safely decode them into an RGB Pillow image."""
+    image, _ = _decode_image_with_mode(
+        file_bytes=file_bytes,
+        filename=filename,
+        content_type=content_type,
+    )
+    return image
+
+
+def validate_and_check_image_quality(
+    file_bytes: bytes,
+    filename: Optional[str] = None,
+    content_type: Optional[str] = None,
+) -> Image.Image:
+    """Run format/integrity checks followed by pre-inference image-quality validation."""
+    image, original_mode = _decode_image_with_mode(
+        file_bytes=file_bytes,
+        filename=filename,
+        content_type=content_type,
+    )
+    if settings.IMAGE_QUALITY_VALIDATION_ENABLED:
+        try:
+            validate_image_quality(image, input_mode=original_mode)
+        except ImageQualityValidationError as exc:
+            raise ImageValidationError(
+                detail=exc.detail,
+                status_code=exc.status_code,
+            ) from exc
+    return image
+
+
+def validate_image_pipeline(
+    file_bytes: bytes,
+    filename: Optional[str] = None,
+    content_type: Optional[str] = None,
+) -> Image.Image:
+    """Run file validation, Step 2 quality checks, and optional Step 3 domain gate."""
+    image = validate_and_check_image_quality(
+        file_bytes=file_bytes,
+        filename=filename,
+        content_type=content_type,
+    )
+    if settings.IMAGE_DOMAIN_VALIDATION_ENABLED:
+        try:
+            validate_tomato_leaf_domain(image)
+        except ImageDomainValidationError as exc:
+            raise ImageValidationError(
+                detail=exc.detail,
+                status_code=exc.status_code,
+            ) from exc
+        except DomainModelError as exc:
+            logger.error("Tomato-leaf domain model unavailable: %s", exc)
+            raise PredictionServiceError(
+                "Tomato-leaf domain validation model is currently unavailable.",
+                status_code=503,
+            ) from exc
+    return image
+
+
 def predict_leaf_disease(
     file_bytes: bytes,
     filename: Optional[str] = None,
     content_type: Optional[str] = None,
     top_k: Optional[int] = None,
+    validated_image: Optional[Image.Image] = None,
 ) -> PredictionData:
-    """Validate an uploaded tomato leaf image and run EfficientNet-B0 inference."""
-    image = validate_and_load_image(
-        file_bytes=file_bytes,
-        filename=filename,
-        content_type=content_type,
+    """Validate an uploaded tomato leaf image, check quality/domain, and run EfficientNet-B0 inference."""
+    image = (
+        validated_image
+        if validated_image is not None
+        else validate_image_pipeline(
+            file_bytes=file_bytes,
+            filename=filename,
+            content_type=content_type,
+        )
     )
 
     try:
@@ -156,11 +236,26 @@ def predict_leaf_disease(
             image=image,
             top_k=top_k if top_k is not None else settings.TOP_K_PREDICTIONS,
         )
+        all_probs = result.get("all_probabilities")
+        if all_probs is not None:
+            uncertainty = evaluate_prediction_uncertainty(
+                probabilities=all_probs,
+                expected_num_classes=settings.MODEL_NUM_CLASSES,
+                calibration_metadata=result.get("calibration_metadata"),
+            )
+        else:
+            uncertainty = None
     except (ModelNotFoundError, ModelCompatibilityError, ModelLoadError) as exc:
         logger.error("Model unavailable during prediction: %s", exc)
         raise PredictionServiceError(
             "Disease classification model is currently unavailable.",
             status_code=503,
+        ) from exc
+    except InvalidProbabilityDistributionError as exc:
+        logger.error("Invalid probability distribution from classifier: %s", exc)
+        raise PredictionServiceError(
+            "Model produced an invalid prediction output.",
+            status_code=500,
         ) from exc
     except Exception as exc:
         logger.exception("Unexpected error during tomato leaf inference.")
@@ -173,5 +268,6 @@ def predict_leaf_disease(
         prediction=PredictionClassScore(**result["prediction"]),
         top_predictions=[PredictionClassScore(**item) for item in result["top_predictions"]],
         model=ModelMetadata(**result["model"]),
+        uncertainty=uncertainty,
         disclaimer=CONFIDENCE_DISCLAIMER,
     )

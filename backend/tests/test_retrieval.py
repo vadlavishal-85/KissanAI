@@ -225,18 +225,29 @@ def test_cosine_retrieval_class_filtering_topk_and_provenance(chroma_work_dir: P
         assert top.source_url == "https://example.org/tomato"
         assert top.similarity_score == pytest.approx(1.0, abs=1e-4)
 
-        # Class filter matching class 2 only
+        # Class filter matching supported class 5 only
         filtered = retrieve_evidence(
-            RetrievalRequest(query="late blight Phytophthora", class_index=2, top_k=5),
+            RetrievalRequest(query="spider mite webbing", class_index=5, top_k=5),
             embedding_service=embedder,
             vector_store=store,
             min_similarity=0.5,
         )
         assert filtered.evidence_status == "sufficient"
         assert filtered.result_count == 1
-        assert filtered.results[0].source_id == "tnau_pdf"
-        assert filtered.results[0].section_or_page == "page 23"
-        assert filtered.results[0].publication_date is None
+        assert filtered.results[0].source_id == "niphm_2014"
+        assert filtered.results[0].section_or_page == "page 44"
+        assert filtered.results[0].publication_date == "2014-01"
+
+        # Class 2 (Late Blight) is temporarily unsupported after P0 safety quarantine
+        late_blight = retrieve_evidence(
+            RetrievalRequest(query="late blight Phytophthora", class_index=2, top_k=5),
+            embedding_service=embedder,
+            vector_store=store,
+            min_similarity=0.5,
+        )
+        assert late_blight.evidence_status == "insufficient"
+        assert late_blight.result_count == 0
+        assert late_blight.results == []
 
         # Class 3 (Leaf Mold) has no local chunks -> honest insufficient evidence
         leaf_mold = retrieve_evidence(

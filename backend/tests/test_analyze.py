@@ -7,6 +7,8 @@ from pathlib import Path
 from typing import List
 from unittest.mock import patch
 
+import cv2
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
@@ -39,8 +41,15 @@ client = TestClient(app)
 
 
 def _png_bytes(color: tuple[int, int, int] = (34, 139, 34)) -> bytes:
+    """Create a textured synthetic leaf-like PNG (passes Phase 4.5 Step 2 quality checks)."""
+    size = 128
+    arr = np.full((size, size, 3), (180, 175, 160), dtype=np.uint8)
+    rng = np.random.default_rng(42)
+    arr = np.clip(arr.astype(np.int16) + rng.integers(-8, 9, size=arr.shape), 0, 255).astype(np.uint8)
+    cv2.ellipse(arr, (size // 2, size // 2), (46, 28), -20, 0, 360, color, -1)
+    cv2.line(arr, (23, 79), (105, 49), (85, 165, 70), 2)
     buf = io.BytesIO()
-    Image.new("RGB", (64, 64), color=color).save(buf, format="PNG")
+    Image.fromarray(arr, mode="RGB").save(buf, format="PNG")
     return buf.getvalue()
 
 
@@ -209,7 +218,7 @@ def test_analyze_multilingual_queries(analyze_env, lang_query: str) -> None:
     assert data["retrieval"]["class_index"] == 1
 
 
-@pytest.mark.parametrize("unsupported_cls", [3, 6, 9])
+@pytest.mark.parametrize("unsupported_cls", [2, 3, 6, 9])
 def test_analyze_unsupported_classes_skip_embedding_and_abstain(analyze_env, unsupported_cls: int) -> None:
     _, encoder, _ = analyze_env
     pred = _fake_prediction(class_index=unsupported_cls, confidence=0.77)

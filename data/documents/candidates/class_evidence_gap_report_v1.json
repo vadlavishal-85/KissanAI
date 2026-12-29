@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0.0",
+  "report_name": "kisanai_phase4_step3_class_evidence_gap_report_v1",
+  "production_collection_unchanged": "kisanai_tomato_kb_safe_v2",
+  "production_supported_classes": [0, 1, 4, 5, 7, 8],
+  "production_unsupported_classes": [2, 3, 6, 9],
+  "unsupported_classes": [
+    {
+      "class_index": 2,
+      "class_name": "Tomato___Late_blight",
+      "disease_name": "Late Blight",
+      "active_safe_v2_chunks": 0,
+      "candidate_summaries_prepared": 3,
+      "key_gaps": [
+        "All 3 prior curated chunks contained historical/unverified/banned chemical recommendations (incl. captafol foliar spray & Agrimycin-100) and were quarantined in Step 2.",
+        "TNAU web page prints questionable 'RH is < 90%' inequality — omitted pending cross-check.",
+        "Need human verification of full Cornell/UMN pages before activation."
+      ],
+      "verdict": "READY FOR HUMAN REVIEW"
+    },
+    {
+      "class_index": 3,
+      "class_name": "Tomato___Leaf_Mold",
+      "disease_name": "Leaf Mold",
+      "active_safe_v2_chunks": 0,
+      "candidate_summaries_prepared": 3,
+      "key_gaps": [
+        "No primary Indian ICAR/SAU polyhouse/protected-cultivation PDF retrieved or verified yet.",
+        "Publication/update dates for Cornell and UMN pages remain unverified.",
+        "UMass redirect URL and CABI datasheet licensing remain unresolved."
+      ],
+      "verdict": "READY FOR HUMAN REVIEW"
+    },
+    {
+      "class_index": 6,
+      "class_name": "Tomato___Target_Spot",
+      "disease_name": "Target Spot",
+      "active_safe_v2_chunks": 0,
+      "candidate_summaries_prepared": 3,
+      "key_gaps": [
+        "Primary verified source (UF/IFAS PP351, Nov 2019) is Florida US context; no verified open-access Indian ICAR/Phytopathology full text yet.",
+        "Minor temperature-range variation noted across US extension sources (20-28 C vs 28-32 C).",
+        "All fungicide/FRAC recommendations strictly excluded."
+      ],
+      "verdict": "SOURCE ACCESS OR LICENSING UNRESOLVED"
+    },
+    {
+      "class_index": 9,
+      "class_name": "Tomato___healthy",
+      "disease_name": "Healthy",
+      "active_safe_v2_chunks": 0,
+      "candidate_summaries_prepared": 2,
+      "key_gaps": [
+        "IPGRI 1996 descriptors provide cultivar characterization traits rather than a modern pathology healthy-leaf field sheet.",
+        "Exact PDF copyright license text inside Descriptors_Tomato_286.pdf requires inspection before mirroring.",
+        "Still desirable to add one modern Indian ICAR/TNAU tomato vegetative-morphology reference."
+      ],
+      "verdict": "SOURCE ACCESS OR LICENSING UNRESOLVED"
+    }
+  ],
+  "supported_classes_improvement_leads": [
+    {
+      "class_index": 0,
+      "disease_name": "Bacterial Spot",
+      "active_safe_v2_chunks": 1,
+      "lead": "Author clean cultural/diagnostic summary from already-registered TNAU tomato_diseases_11.html (2023-06, excluding Streptocycline) + verify UMN bacterial spot page URL."
+    },
+    {
+      "class_index": 1,
+      "disease_name": "Early Blight",
+      "active_safe_v2_chunks": 1,
+      "known_source_issue": "Approved chunk chk_092298e4b192222e (niphm_aesa_ipm_tomato_2014:page 50) contains an original source typo referring to 'late blight fungus' inside the Early blight section. Do NOT silently alter the original chunk; replace/supplement with a clean reviewed summary citing TNAU tomato_diseases_2.html (2023-06) and Cornell/UMN."
+    },
+    {
+      "class_index": 4,
+      "disease_name": "Septoria Leaf Spot",
+      "active_safe_v2_chunks": 1,
+      "lead": "Add clean cultural/differential summary (tiny black pycnidia distinguishing Septoria from Early Blight and Target Spot) citing TNAU tomato_diseases_4.html (2023-06) + UMN Extension."
+    },
+    {
+      "class_index": 5,
+      "disease_name": "Two-Spotted Spider Mite",
+      "active_safe_v2_chunks": 2,
+      "lead": "Resolve taxonomy alignment between Indian NIPHM (red spider mite / Tetranychus spp.) and model class label (Tetranychus urticae) using already-registered UMN spider mites page."
+    },
+    {
+      "class_index": 7,
+      "disease_name": "Tomato Yellow Leaf Curl Virus",
+      "active_safe_v2_chunks": 3,
+      "lead": "Reconcile ToLCV/TLCV (India) vs TYLCV label and downward vs upward leaf-curl phrasing; add clean non-chemical vector summary from TNAU tomato_diseases_6.html (2023-06)."
+    },
+    {
+      "class_index": 8,
+      "disease_name": "Tomato Mosaic Virus",
+      "active_safe_v2_chunks": 2,
+      "lead": "Add clean sanitation/non-curability/lab-testing summary from already-registered UMN tomato viruses page (and verify Cornell ToMV factsheet)."
+    }
+  ]
+}

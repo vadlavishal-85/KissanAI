@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0.0",
+  "review_name": "kisanai_phase4_step4_supported_classes_safety_review_v1",
+  "total_candidates_reviewed": 18,
+  "class_counts": {
+    "0": 3,
+    "1": 3,
+    "4": 3,
+    "5": 3,
+    "7": 3,
+    "8": 3
+  },
+  "passed_deterministic_filter": 18,
+  "failed_deterministic_filter": 0,
+  "excluded_chemical_or_unsafe_content": [
+    "Class 0: Streptocycline antibiotic, copper sprays, and bleach dilution ratios excluded from TNAU/UMN summaries.",
+    "Class 1: All fungicide spray schedules excluded; NIPHM p. 50 'late blight fungus' typo documented & clarified without modifying chk_092298e4b192222e.",
+    "Class 4: All fungicide spray recommendations excluded.",
+    "Class 5: All acaricide/miticide recommendations from NIPHM p. 29 and ICAR notes excluded.",
+    "Class 7: All chemical vector-control sprays excluded.",
+    "Class 8: All disinfectant mixing/dilution ratios excluded; TNAU PDF p. 22 aphid-transmitted mosaic error excluded."
+  ],
+  "results": [
+    {
+      "candidate_id": "cand_sup_cls0_01_diag_causal",
+      "class_index": 0,
+      "evidence_category": "identification_and_causal",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls0_02_env_diff",
+      "class_index": 0,
+      "evidence_category": "environment_and_differential",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls0_03_cultural",
+      "class_index": 0,
+      "evidence_category": "cultural_prevention",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls1_01_diag_causal",
+      "class_index": 1,
+      "evidence_category": "identification_and_causal",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls1_02_env_diff",
+      "class_index": 1,
+      "evidence_category": "environment_and_differential",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls1_03_cultural",
+      "class_index": 1,
+      "evidence_category": "cultural_prevention",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls4_01_diag_causal",
+      "class_index": 4,
+      "evidence_category": "identification_and_causal",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls4_02_env_diff",
+      "class_index": 4,
+      "evidence_category": "environment_and_differential",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls4_03_cultural",
+      "class_index": 4,
+      "evidence_category": "cultural_prevention",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls5_01_diag_taxonomy",
+      "class_index": 5,
+      "evidence_category": "identification_and_causal",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls5_02_env_diff",
+      "class_index": 5,
+      "evidence_category": "environment_and_differential",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls5_03_cultural",
+      "class_index": 5,
+      "evidence_category": "cultural_prevention",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls7_01_diag_terminology",
+      "class_index": 7,
+      "evidence_category": "identification_and_causal",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls7_02_env_diff",
+      "class_index": 7,
+      "evidence_category": "environment_and_differential",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls7_03_cultural",
+      "class_index": 7,
+      "evidence_category": "cultural_prevention",
+      "validator_status": "approved_cultural_ipm",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls8_01_diag_limits",
+      "class_index": 8,
+      "evidence_category": "identification_and_causal",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls8_02_transmission_env",
+      "class_index": 8,
+      "evidence_category": "environment_and_differential",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    },
+    {
+      "candidate_id": "cand_sup_cls8_03_cultural",
+      "class_index": 8,
+      "evidence_category": "cultural_prevention",
+      "validator_status": "approved_diagnostic",
+      "validator_is_safe": true,
+      "risk_indicators": [],
+      "human_review_required": true,
+      "regulatory_note": "Deterministic content-safety filter ONLY; not a legal or agronomic verification."
+    }
+  ]
+}

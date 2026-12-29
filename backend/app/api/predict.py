@@ -48,6 +48,10 @@ async def _read_bounded_upload(upload: UploadFile, max_bytes: int) -> bytes:
         400: {"model": ErrorResponse, "description": "Invalid, empty, or corrupted image."},
         413: {"model": ErrorResponse, "description": "Uploaded file exceeds size limit."},
         415: {"model": ErrorResponse, "description": "Unsupported image format."},
+        422: {
+            "model": ErrorResponse,
+            "description": "Image unusable due to blank/uniform content, poor exposure, or severe blur.",
+        },
         500: {"model": ErrorResponse, "description": "Unexpected inference error."},
         503: {"model": ErrorResponse, "description": "Model checkpoint unavailable."},
     },

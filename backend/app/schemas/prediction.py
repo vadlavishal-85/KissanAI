@@ -1,8 +1,60 @@
 """Pydantic schemas for tomato leaf disease prediction endpoints."""
 
-from typing import List, Optional
+from typing import List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
+
+PredictionStatus = Literal["accepted", "uncertain", "abstained"]
+
+
+class PredictionUncertainty(BaseModel):
+    """Uncalibrated prediction uncertainty metrics and conservative abstention decision."""
+
+    status: PredictionStatus = Field(
+        ..., description="Uncertainty decision: 'accepted', 'uncertain', or 'abstained'."
+    )
+    is_reliable_for_advisory: bool = Field(
+        ...,
+        description="True only when status is 'accepted' (subject to all other safety gates).",
+    )
+    top1_score: float = Field(
+        ..., ge=0.0, le=1.0, description="Highest uncalibrated softmax model score."
+    )
+    top2_score: float = Field(
+        ..., ge=0.0, le=1.0, description="Second-highest uncalibrated softmax model score."
+    )
+    margin: float = Field(
+        ..., ge=0.0, le=1.0, description="Difference between top-1 and top-2 model scores."
+    )
+    entropy: float = Field(
+        ..., ge=0.0, description="Shannon predictive entropy in nats over the full distribution."
+    )
+    normalized_entropy: float = Field(
+        ..., ge=0.0, le=1.0, description="Entropy divided by ln(num_classes)."
+    )
+    num_classes: int = Field(..., ge=2, description="Number of output classes evaluated.")
+    is_calibrated: bool = Field(
+        default=False,
+        description="Whether the underlying model has verified calibration metadata.",
+    )
+    thresholds_validated: bool = Field(
+        default=False,
+        description="Whether uncertainty thresholds were validated on independent labeled data.",
+    )
+    calibration_status: str = Field(
+        ..., description="Explicit calibration status label."
+    )
+    prediction_consistency: str = Field(
+        default="not_available_single_pass",
+        description="Consistency measurement status (single-pass inference avoids extra cost).",
+    )
+    reasons: List[str] = Field(
+        default_factory=list,
+        description="Specific conditions triggering 'uncertain' or 'abstained'.",
+    )
+    message: str = Field(
+        ..., description="Farmer-friendly explanation of the uncertainty outcome."
+    )
 
 
 class PredictionClassScore(BaseModel):
@@ -85,6 +137,10 @@ class PredictionData(BaseModel):
         ..., description="Top-k predicted classes ordered by descending score."
     )
     model: ModelMetadata = Field(..., description="Loaded model metadata.")
+    uncertainty: Optional[PredictionUncertainty] = Field(
+        default=None,
+        description="Uncalibrated prediction uncertainty metrics and abstention outcome.",
+    )
     disclaimer: str = Field(
         ...,
         description="Interpretation notice for softmax confidence scores.",

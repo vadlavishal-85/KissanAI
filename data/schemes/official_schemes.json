@@ -1,0 +1,515 @@
+[
+  {
+    "scheme_id": "pm_kisan",
+    "official_name": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+    "government_level": "central",
+    "category": "Financial Assistance",
+    "short_description": {
+      "en": "Direct income support scheme providing financial assistance to eligible landholding farmer families.",
+      "hi": "पात्र भूमिधारक किसान परिवारों को प्रत्यक्ष आय सहायता प्रदान करने वाली केंद्रीय योजना।",
+      "te": "అర్హులైన భూమి కలిగిన రైతు కుటుంబాలకు ప్రత్యక్ష ఆదాయ సహాయం అందించే కేంద్ర పథకం."
+    },
+    "main_benefit": {
+      "en": "₹6,000 per year in three equal installments of ₹2,000 via Direct Benefit Transfer (DBT).",
+      "hi": "₹6,000 प्रति वर्ष, ₹2,000 की तीन समान किस्तों में सीधे बैंक खाते (DBT) में।",
+      "te": "సంవత్సరానికి ₹6,000, మూడు సమాన వాయిదాలలో (ఒక్కొక్కటి ₹2,000) DBT ద్వారా బ్యాంక్ ఖాతాకు."
+    },
+    "eligibility": {
+      "en": [
+        "Landholding farmer families with cultivable land registered in their names.",
+        "Excludes institutional landholders, income tax payers, serving/retired government employees (except Class IV/MTS), and certain professionals/constitutional post holders."
+      ],
+      "hi": [
+        "ऐसे भूमिधारक किसान परिवार जिनके नाम कृषि योग्य भूमि दर्ज है।",
+        "संस्थागत भूमिधारक, आयकर दाता, सेवारत/सेवानिवृत्त सरकारी कर्मचारी (चतुर्थ श्रेणी को छोड़कर) एवं निर्धारित पेशेवर पात्र नहीं हैं।"
+      ],
+      "te": [
+        "తమ పేరుపై సాగునీటి/సాగు భూమి నమోదైన భూమి కలిగిన రైతు కుటుంబాలు.",
+        "సంస్థాగత భూమిదారులు, ఆదాయపు పన్ను చెల్లింపుదారులు, ప్రభుత్వ ఉద్యోగులు (గ్రూప్-4 మినహా) అనర్హులు."
+      ]
+    },
+    "required_documents": [
+      "Aadhaar card",
+      "Land ownership / RoR records",
+      "Bank account details linked with Aadhaar (for DBT)",
+      "Please verify any additional local document requirements with the official department."
+    ],
+    "application_steps": {
+      "en": [
+        "Visit the official PM-KISAN portal (pmkisan.gov.in) or nearest Common Service Centre (CSC).",
+        "Select 'New Farmer Registration' and verify using Aadhaar and mobile OTP.",
+        "Enter land record details and Aadhaar-linked bank information.",
+        "Complete e-KYC and track verification status on the official portal."
+      ],
+      "hi": [
+        "आधिकारिक पीएम-किसान पोर्टल (pmkisan.gov.in) या नजदीकी सीएससी (CSC) पर जाएं।",
+        "'New Farmer Registration' चुनें और आधार व मोबाइल ओटीपी से सत्यापन करें।",
+        "भूमि रिकॉर्ड और आधार-लिंक बैंक खाते का विवरण भरें।",
+        "e-KYC पूरा करें और आधिकारिक पोर्टल पर स्थिति जांचें।"
+      ],
+      "te": [
+        "అధికారిక PM-KISAN పోర్టల్ (pmkisan.gov.in) లేదా సమీప CSC కేంద్రాన్ని సందర్శించండి.",
+        "'New Farmer Registration' ఎంచుకుని ఆధార్ మరియు మొబైల్ OTP తో ధృవీకరించండి.",
+        "భూమి రికార్డులు మరియు ఆధార్ లింక్ చేసిన బ్యాంక్ వివరాలు నమోదు చేయండి.",
+        "e-KYC పూర్తి చేసి పోర్టల్‌లో స్థితిని తనిఖీ చేయండి."
+      ]
+    },
+    "official_url": "https://pmkisan.gov.in/",
+    "source_url": "https://pmkisan.gov.in/",
+    "source_name": "Department of Agriculture & Farmers Welfare, Government of India",
+    "last_verified_date": "2026-12-28",
+    "application_deadline": null,
+    "current_status": "Ongoing — verify registration/e-KYC status on official portal.",
+    "verification_status": "verified_official_portal"
+  },
+  {
+    "scheme_id": "pmfby",
+    "official_name": "PMFBY (Pradhan Mantri Fasal Bima Yojana)",
+    "government_level": "central",
+    "category": "Crop Insurance",
+    "short_description": {
+      "en": "Government crop insurance scheme protecting farmers against crop loss caused by unforeseen natural calamities, pests, and diseases.",
+      "hi": "प्राकृतिक आपदाओं, कीटों और रोगों से होने वाले फसल नुकसान से किसानों को सुरक्षा देने वाली फसल बीमा योजना।",
+      "te": "ప్రకృతి వైపరీత్యాలు, పురుగులు మరియు వ్యాధుల వల్ల జరిగే పంట నష్టానికి రైతులను రక్షించే పంట బీమా పథకం."
+    },
+    "main_benefit": {
+      "en": "Financial compensation for insured crop losses in notified areas and seasons (verify exact premium rates per crop/season on official portal).",
+      "hi": "अधिसूचित क्षेत्रों और फसलों में नुकसान पर वित्तीय बीमा सुरक्षा (सटीक प्रीमियम दरें आधिकारिक पोर्टल पर जांचें)।",
+      "te": "అధీకృత ప్రాంతాలు మరియు సీజన్లలో పంట నష్టానికి ఆర్థిక బీమా సహాయం (ప్రీమియం రేట్లను అధికారిక పోర్టల్‌లో సరిచూడండి)."
+    },
+    "eligibility": {
+      "en": [
+        "All farmers (including sharecroppers and tenant farmers) growing notified crops in notified areas.",
+        "Mandatory/opt-out rules for loanee farmers and voluntary enrollment for non-loanee farmers — verify current state notification."
+      ],
+      "hi": [
+        "अधिसूचित क्षेत्रों में अधिसूचित फसलें उगाने वाले सभी किसान (बटाईदार व काश्तकार सहित)।",
+        "ऋणी और गैर-ऋणी किसानों के लिए वर्तमान राज्य अधिसूचना के अनुसार नियम देखें।"
+      ],
+      "te": [
+        "అధీకృత ప్రాంతాలలో పంటలు సాగు చేసే రైతులందరూ (కౌలుదారులు మరియు వాటా రైతులతో సహా).",
+        "రుణ గ్రహీతలు మరియు ఇతరులకు రాష్ట్ర అధికారిక నోటిఫికేషన్‌ను పరిశీలించండి."
+      ]
+    },
+    "required_documents": [
+      "Aadhaar card",
+      "Bank passbook",
+      "Land records / tenancy agreement (where applicable)",
+      "Sowing certificate or self-declaration",
+      "Please verify exact state notification documents with the official department."
+    ],
+    "application_steps": {
+      "en": [
+        "Check whether your crop and village/mandal are notified for the current season on pmfby.gov.in.",
+        "Apply online via the PMFBY portal, your bank branch, or a Common Service Centre (CSC).",
+        "Submit sowing details and pay the applicable farmer share premium before the official cutoff date."
+      ],
+      "hi": [
+        "pmfby.gov.in पर जांचें कि आपकी फसल और क्षेत्र वर्तमान सीजन में अधिसूचित हैं या नहीं।",
+        "PMFBY पोर्टल, अपनी बैंक शाखा या CSC के माध्यम से आवेदन करें।",
+        "बुआई का विवरण दें और अंतिम तिथि से पहले निर्धारित प्रीमियम जमा करें।"
+      ],
+      "te": [
+        "pmfby.gov.in లో మీ పంట మరియు ప్రాంతం ప్రస్తుత సీజన్‌లో నోటిఫై అయ్యాయో లేదో చూడండి.",
+        "PMFBY పోర్టల్, మీ బ్యాంక్ శాఖ లేదా CSC కేంద్రం ద్వారా దరఖాస్తు చేయండి.",
+        "విత్తిన వివరాలు అందించి గడువు తేదీలోపు ప్రీమియం చెల్లించండి."
+      ]
+    },
+    "official_url": "https://www.pmfby.gov.in/",
+    "source_url": "https://www.pmfby.gov.in/",
+    "source_name": "PMFBY Official Portal, Ministry of Agriculture & Farmers Welfare",
+    "last_verified_date": "2026-12-28",
+    "application_deadline": null,
+    "current_status": "Seasonal cutoff dates apply — verify exact deadline on pmfby.gov.in.",
+    "verification_status": "verified_official_portal"
+  },
+  {
+    "scheme_id": "kcc",
+    "official_name": "Kisan Credit Card (KCC)",
+    "government_level": "central",
+    "category": "Loans and Credit",
+    "short_description": {
+      "en": "Timely short-term agricultural credit facility helping farmers meet cultivation, seed, fertilizer, and post-harvest expenses.",
+      "hi": "खेती, बीज, उर्वरक और कटाई उपरांत खर्चों के लिए किसानों को समय पर अल्पकालिक कृषि ऋण उपलब्ध कराने वाली सुविधा।",
+      "te": "సాగు, విత్తనాలు, ఎరువులు మరియు పంట కోత అనంతర ఖర్చుల కోసం రైతులకు సకాలంలో స్వల్పకాలిక రుణాలు అందించే పథకం."
+    },
+    "main_benefit": {
+      "en": "Revolving bank credit at subsidized interest rates (subject to prompt repayment subvention rules; verify current rate with your bank).",
+      "hi": "रियायती ब्याज दर पर बैंक ऋण सुविधा (समय पर भुगतान पर ब्याज छूट नियमों के अनुसार बैंक से पुष्टि करें)।",
+      "te": "రాయితీ వడ్డీ రేట్లతో బ్యాంక్ రుణ సదుపాయం (సమయానికి చెల్లింపు రాయితీ వివరాలను బ్యాంక్ వద్ద నిర్ధారించండి)."
+    },
+    "eligibility": {
+      "en": [
+        "Individual or joint owner-cultivators, tenant farmers, oral lessees, and sharecroppers.",
+        "Self-Help Groups (SHGs), Joint Liability Groups (JLGs), and eligible animal husbandry/fisheries farmers."
+      ],
+      "hi": [
+        "व्यक्तिगत या संयुक्त भूमि मालिक किसान, काश्तकार और बटाईदार।",
+        "स्वयं सहायता समूह (SHG), संयुक्त देयता समूह (JLG) और पात्र पशुपालन/मत्स्यपालन किसान।"
+      ],
+      "te": [
+        "వ్యక్తిగత లేదా ఉమ్మడి భూస్వామి రైతులు, కౌలుదారులు మరియు వాటా రైతులు.",
+        "స్వయం సహాయక సంఘాలు (SHG), JLG మరియు అర్హులైన పశుపోషణ/మత్స్య రైతులు."
+      ]
+    },
+    "required_documents": [
+      "Identity & address proof (e.g., Aadhaar)",
+      "Land records / cultivation proof",
+      "Passport-size photographs",
+      "Please verify bank-specific documentation with the official branch."
+    ],
+    "application_steps": {
+      "en": [
+        "Visit your nearest public sector, cooperative, or regional rural bank branch (or check myscheme.gov.in).",
+        "Request and complete the Kisan Credit Card application form.",
+        "Submit identity, land/cultivation proof, and photographs for bank assessment."
+      ],
+      "hi": [
+        "अपनी नजदीकी सार्वजनिक क्षेत्र, सहकारी या क्षेत्रीय ग्रामीण बैंक शाखा पर जाएं।",
+        "किसान क्रेडिट कार्ड (KCC) आवेदन फॉर्म भरें।",
+        "पहचान, भूमि/खेती प्रमाण और फोटो जमा करें।"
+      ],
+      "te": [
+        "మీ సమీప ప్రభుత్వ, సహకార లేదా గ్రామీణ బ్యాంక్ శాఖను సందర్శించండి.",
+        "కిసాన్ క్రెడిట్ కార్డ్ (KCC) దరఖాస్తు ఫారాన్ని పూర్తి చేయండి.",
+        "గుర్తింపు, భూమి/సాగు ఆధారాలు మరియు ఫోటోలను సమర్పించండి."
+      ]
+    },
+    "official_url": "https://www.myscheme.gov.in/",
+    "source_url": "https://www.myscheme.gov.in/",
+    "source_name": "myScheme / NABARD / Government of India",
+    "last_verified_date": "2026-12-28",
+    "application_deadline": null,
+    "current_status": "Verify current interest subvention & bank terms with your bank.",
+    "verification_status": "verified_official_portal"
+  },
+  {
+    "scheme_id": "pm_kmy",
+    "official_name": "PM-KMY (Pradhan Mantri Kisan Maan-Dhan Yojana)",
+    "government_level": "central",
+    "category": "Financial Assistance",
+    "short_description": {
+      "en": "Voluntary contributory old-age pension scheme for small and marginal farmers.",
+      "hi": "छोटे और सीमांत किसानों के लिए स्वैच्छिक एवं अंशदायी वृद्धावस्था पेंशन योजना।",
+      "te": "చిన్న మరియు సన్నకారు రైతుల కోసం స్వచ్ఛంద వృద్ధాప్య పెన్షన్ పథకం."
+    },
+    "main_benefit": {
+      "en": "Assured minimum fixed pension of ₹3,000 per month upon reaching 60 years of age.",
+      "hi": "60 वर्ष की आयु पूर्ण करने पर ₹3,000 प्रति माह की निश्चित न्यूनतम पेंशन।",
+      "te": "60 సంవత్సరాల వయస్సు పూర్తయిన తర్వాత నెలకు ₹3,000 కనీస పెన్షన్."
+    },
+    "eligibility": {
+      "en": [
+        "Small and marginal farmers with cultivable land up to 2 hectares.",
+        "Entry age between 18 and 40 years; not covered by NPS, EPFO, ESIC, or paying income tax."
+      ],
+      "hi": [
+        "2 हेक्टेयर तक कृषि योग्य भूमि वाले छोटे और सीमांत किसान।",
+        "प्रवेश आयु 18 से 40 वर्ष; NPS, EPFO, ESIC या आयकर के दायरे में न हों।"
+      ],
+      "te": [
+        "2 హెక్టార్ల వరకు సాగు భూమి కలిగిన చిన్న మరియు సన్నకారు రైతులు.",
+        "ప్రవేశ వయస్సు 18 నుండి 40 ఏళ్లు; NPS/EPFO/ESIC పరిధిలో ఉండకూడదు."
+      ]
+    },
+    "required_documents": [
+      "Aadhaar card",
+      "Savings bank account / PM-KISAN details",
+      "Please verify exact enrollment requirements at maandhan.in or CSC."
+    ],
+    "application_steps": {
+      "en": [
+        "Visit maandhan.in for self-enrollment or your nearest Common Service Centre (CSC).",
+        "Provide Aadhaar and bank account details for monthly auto-debit contribution.",
+        "Verify contribution schedule based on your entry age and keep the pension card."
+      ],
+      "hi": [
+        "maandhan.in पर जाएं या नजदीकी सीएससी (CSC) पर पंजीकरण करें।",
+        "आधार और बैंक खाते की जानकारी प्रदान करें।",
+        "आयु के अनुसार मासिक अंशदान राशि सत्यापित करें और पेंशन कार्ड सुरक्षित रखें।"
+      ],
+      "te": [
+        "maandhan.in పోర్టల్ లేదా సమీప CSC కేంద్రాన్ని సందర్శించండి.",
+        "ఆధార్ మరియు బ్యాంక్ ఖాతా వివరాలు అందించండి.",
+        "మీ వయస్సు ప్రకారం నెలవారీ చందా మొత్తాన్ని ధృవీకరించుకోండి."
+      ]
+    },
+    "official_url": "https://maandhan.in/",
+    "source_url": "https://maandhan.in/",
+    "source_name": "Ministry of Agriculture & Farmers Welfare / maandhan.in",
+    "last_verified_date": "2026-12-28",
+    "application_deadline": null,
+    "current_status": "Verify current enrollment rules on maandhan.in.",
+    "verification_status": "verified_official_portal"
+  },
+  {
+    "scheme_id": "pmksy",
+    "official_name": "PMKSY (Pradhan Mantri Krishi Sinchayee Yojana)",
+    "government_level": "central",
+    "category": "Irrigation",
+    "short_description": {
+      "en": "National irrigation initiative focused on expanding irrigation access ('Har Khet ko Pani') and water efficiency ('Per Drop More Crop').",
+      "hi": "सिंचाई सुविधा बढ़ाने ('हर खेत को पानी') और जल उपयोग दक्षता ('प्रति बूंद अधिक फसल') पर केंद्रित राष्ट्रीय योजना।",
+      "te": "సాగునీటి విస్తరణ ('హర్ ఖేత్ కో పానీ') మరియు నీటి సామర్థ్యం ('పర్ డ్రాప్ మోర్ క్రాప్') పై దృష్టి సారించే కేంద్ర పథకం."
+    },
+    "main_benefit": {
+      "en": "Assistance for drip/sprinkler micro-irrigation and watershed structures (subsidy percentages depend on state guidelines; verify locally).",
+      "hi": "ड्रिप/स्प्रिंकलर सूक्ष्म सिंचाई और जल संरक्षण संरचनाओं के लिए सहायता (सब्सिडी राज्य दिशानिर्देशों के अनुसार)।",
+      "te": "డ్రిప్/స్ప్రింక్లర్ సూక్ష్మ సాగునీటి మరియు జల సంరక్షణ పనులకు సహాయం (సబ్సిడీ రాష్ట్ర నియమాల ప్రకారం ఉంటుంది)."
+    },
+    "eligibility": {
+      "en": [
+        "All farmers are eligible with emphasis on small and marginal farmers, subject to state-level implementation guidelines."
+      ],
+      "hi": [
+        "सभी किसान पात्र हैं; छोटे और सीमांत किसानों को राज्य दिशानिर्देशों के अनुसार प्राथमिकता।"
+      ],
+      "te": [
+        "రైతులందరూ అర్హులు; రాష్ట్ర నియమాల ప్రకారం చిన్న, సన్నకారు రైతులకు ప్రాధాన్యత."
+      ]
+    },
+    "required_documents": [
+      "Aadhaar card & land ownership documents",
+      "Bank passbook",
+      "Please verify state horticulture/agriculture department requirements."
+    ],
+    "application_steps": {
+      "en": [
+        "Review component guidelines at pmksy.gov.in.",
+        "Contact your district agriculture or horticulture office for active state micro-irrigation applications."
+      ],
+      "hi": [
+        "pmksy.gov.in पर योजना के घटकों की जानकारी देखें।",
+        "राज्य सूक्ष्म सिंचाई आवेदन के लिए अपने जिला कृषि/उद्यानिकी कार्यालय से संपर्क करें।"
+      ],
+      "te": [
+        "pmksy.gov.in లో పథకం మార్గదర్శకాలను చూడండి.",
+        "రాష్ట్ర సూక్ష్మ సాగునీటి దరఖాస్తు కోసం జిల్లా వ్యవసాయ/ఉద్యానవన కార్యాలయాన్ని సంప్రదించండి."
+      ]
+    },
+    "official_url": "https://pmksy.gov.in/",
+    "source_url": "https://pmksy.gov.in/",
+    "source_name": "Department of Agriculture & Farmers Welfare / pmksy.gov.in",
+    "last_verified_date": "2026-12-28",
+    "application_deadline": null,
+    "current_status": "Verify active state subsidy window with the official department.",
+    "verification_status": "verified_official_portal"
+  },
+  {
+    "scheme_id": "aif",
+    "official_name": "Agriculture Infrastructure Fund (AIF)",
+    "government_level": "central",
+    "category": "Equipment and Mechanisation",
+    "short_description": {
+      "en": "Medium-to-long-term debt financing facility for post-harvest management infrastructure and community farming assets.",
+      "hi": "फसल कटाई के बाद प्रबंधन और सामुदायिक कृषि परिसंपत्तियों (कोल्ड स्टोरेज, वेयरहाउस आदि) हेतु दीर्घकालिक ऋण सहायता योजना।",
+      "te": "పంట కోత అనంతర మౌలిక సదుపాయాలు మరియు సామూహిక వ్యవసాయ ఆస్తుల (కోల్డ్ స్టోరేజ్, గిడ్డంగులు) కోసం రుణ సహాయ పథకం."
+    },
+    "main_benefit": {
+      "en": "3% per annum interest subvention on eligible loans up to ₹2 crore, plus credit guarantee coverage (verify terms on agriinfra.dac.gov.in).",
+      "hi": "₹2 करोड़ तक के पात्र ऋणों पर 3% वार्षिक ब्याज छूट एवं क्रेडिट गारंटी सुरक्षा।",
+      "te": "₹2 కోట్ల వరకు అర్హమైన రుణాలపై సంవత్సరానికి 3% వడ్డీ రాయితీ మరియు క్రెడిట్ గ్యారెంటీ."
+    },
+    "eligibility": {
+      "en": [
+        "PACS, Marketing Cooperative Societies, FPOs, SHGs, agri-entrepreneurs, startups, and eligible PPP projects."
+      ],
+      "hi": [
+        "PACS, विपणन सहकारी समितियाँ, FPO, SHG, कृषि उद्यमी, स्टार्टअप और पात्र PPP परियोजनाएं।"
+      ],
+      "te": [
+        "PACS, మార్కెటింగ్ సహకార సంఘాలు, FPO లు, SHG లు, వ్యవసాయ పారిశ్రామికవేత్తలు మరియు స్టార్టప్‌లు."
+      ]
+    },
+    "required_documents": [
+      "Project proposal / DPR",
+      "Entity registration & KYC documents",
+      "Please verify exact bank and portal checklist on agriinfra.dac.gov.in."
+    ],
+    "application_steps": {
+      "en": [
+        "Register on the official portal agriinfra.dac.gov.in.",
+        "Upload project details and select a participating lending institution.",
+        "Track departmental and bank verification online."
+      ],
+      "hi": [
+        "आधिकारिक पोर्टल agriinfra.dac.gov.in पर पंजीकरण करें।",
+        "परियोजना विवरण अपलोड करें और भागीदार बैंक का चयन करें।",
+        "ऑनलाइन सत्यापन की स्थिति ट्रैक करें।"
+      ],
+      "te": [
+        "అధికారిక పోర్టల్ agriinfra.dac.gov.in లో నమోదు చేసుకోండి.",
+        "ప్రాజెక్ట్ వివరాలను అప్‌లోడ్ చేసి బ్యాంక్‌ను ఎంచుకోండి.",
+        "ఆన్‌లైన్ ధృవీకరణ స్థితిని ట్రాక్ చేయండి."
+      ]
+    },
+    "official_url": "https://agriinfra.dac.gov.in/",
+    "source_url": "https://agriinfra.dac.gov.in/",
+    "source_name": "Ministry of Agriculture & Farmers Welfare / agriinfra.dac.gov.in",
+    "last_verified_date": "2026-12-28",
+    "application_deadline": null,
+    "current_status": "Verify active eligibility rules on agriinfra.dac.gov.in.",
+    "verification_status": "verified_official_portal"
+  },
+  {
+    "scheme_id": "soil_health_card",
+    "official_name": "Soil Health Card Scheme",
+    "government_level": "central",
+    "category": "Soil and Sustainable Farming",
+    "short_description": {
+      "en": "Provides farmers with printed soil nutrient status reports covering 12 parameters along with balanced nutrient recommendations.",
+      "hi": "किसानों को मिट्टी के 12 पोषक तत्वों की स्थिति और संतुलित उर्वरक उपयोग के सुझावों वाला रिपोर्ट कार्ड प्रदान करने वाली योजना।",
+      "te": "12 మట్టి పోషక పారామితుల నివేదికతో పాటు సమతుల్య ఎరువుల సిఫార్సులను అందించే పథకం."
+    },
+    "main_benefit": {
+      "en": "Soil testing report and crop-specific nutrient guidance to improve fertility and manage input costs.",
+      "hi": "मृदा परीक्षण रिपोर्ट और फसल-आधारित पोषक तत्व मार्गदर्शन जिससे लागत घटाने और उर्वरता बढ़ाने में मदद मिलती है।",
+      "te": "మట్టి పరీక్ష నివేదిక మరియు పంట వారీ పోషక మార్గదర్శకత్వం."
+    },
+    "eligibility": {
+      "en": [
+        "All farmers across India are eligible through local agriculture departments and Krishi Vigyan Kendras (KVKs)."
+      ],
+      "hi": [
+        "स्थानीय कृषि विभाग और कृषि विज्ञान केंद्रों (KVK) के माध्यम से देश के सभी किसान पात्र हैं।"
+      ],
+      "te": [
+        "స్థానిక వ్యవసాయ శాఖలు మరియు కృషి విజ్ఞాన కేంద్రాల (KVK) ద్వారా దేశంలోని రైతులందరూ అర్హులు."
+      ]
+    },
+    "required_documents": [
+      "Farmer details and land plot location",
+      "Please verify sampling schedule with your local agriculture office or KVK."
+    ],
+    "application_steps": {
+      "en": [
+        "Contact your local agriculture extension officer or KVK for soil sample collection guidance.",
+        "Submit soil sample to the designated testing lab and download or collect the Soil Health Card at soilhealth.dac.gov.in."
+      ],
+      "hi": [
+        "मिट्टी का नमूना लेने के लिए स्थानीय कृषि अधिकारी या KVK से संपर्क करें।",
+        "soilhealth.dac.gov.in पर अपना मृदा स्वास्थ्य कार्ड देखें या प्राप्त करें।"
+      ],
+      "te": [
+        "మట్టి నమూనా సేకరణ కోసం స్థానిక వ్యవసాయ అధికారి లేదా KVK ను సంప్రదించండి.",
+        "soilhealth.dac.gov.in పోర్టల్‌లో సాయిల్ హెల్త్ కార్డును పొందండి."
+      ]
+    },
+    "official_url": "https://soilhealth.dac.gov.in/",
+    "source_url": "https://soilhealth.dac.gov.in/",
+    "source_name": "Department of Agriculture & Farmers Welfare / soilhealth.dac.gov.in",
+    "last_verified_date": "2026-12-28",
+    "application_deadline": null,
+    "current_status": "Ongoing — verify local soil testing schedules with your KVK.",
+    "verification_status": "verified_official_portal"
+  },
+  {
+    "scheme_id": "tg_rythu_bharosa",
+    "official_name": "Telangana Rythu Bharosa",
+    "government_level": "telangana",
+    "category": "Financial Assistance",
+    "short_description": {
+      "en": "Telangana state investment support scheme providing direct financial assistance per acre for active cultivable agricultural land.",
+      "hi": "तेलंगाना राज्य की निवेश सहायता योजना जो सक्रिय कृषि योग्य भूमि पर प्रति एकड़ प्रत्यक्ष वित्तीय सहायता प्रदान करती है।",
+      "te": "సాగుకు అనుకూలమైన వ్యవసాయ భూమికి ఎకరానికి ప్రత్యక్ష ఆర్థిక పెట్టుబడి సహాయం అందించే తెలంగాణ రాష్ట్ర పథకం."
+    },
+    "main_benefit": {
+      "en": "₹12,000 per acre per year disbursed in two seasonal installments (₹6,000 Vanakalam + ₹6,000 Yasangi) via DBT.",
+      "hi": "₹12,000 प्रति एकड़ प्रति वर्ष, दो मौसमी किस्तों (₹6,000 वनाकालम + ₹6,000 यासंगी) में DBT के माध्यम से।",
+      "te": "సంవత్సరానికి ఎకరానికి ₹12,000 (వానాకాలం ₹6,000 + యాసంగి ₹6,000) DBT ద్వారా."
+    },
+    "eligibility": {
+      "en": [
+        "Telangana resident pattadars / ROFR patta holders with active cultivable agricultural land updated in state land records.",
+        "Excludes non-cultivable/converted lands such as real estate layouts, commercial/industrial plots, quarries, and barren lands."
+      ],
+      "hi": [
+        "तेलंगाना के वे पट्टादार / ROFR पट्टाधारक जिनकी सक्रिय कृषि भूमि राज्य के भूमि रिकॉर्ड में दर्ज है।",
+        "गैर-कृषि भूमि जैसे रियल एस्टेट लेआउट, व्यावसायिक प्लॉट, खदान और बंजर भूमि पात्र नहीं हैं।"
+      ],
+      "te": [
+        "రాష్ట్ర భూమి రికార్డులలో నమోదైన సాగు భూమి కలిగిన తెలంగాణ పట్టాదారులు / ROFR పట్టాదారులు.",
+        "రియల్ ఎస్టేట్ లేఅవుట్లు, వాణిజ్య/పారిశ్రామిక ప్లాట్లు మరియు సాగు చేయని భూములకు వర్తించదు."
+      ]
+    },
+    "required_documents": [
+      "Pattadar Passbook / RoFR patta details",
+      "Aadhaar card & Telangana bank account details",
+      "Please verify latest seasonal rules at rythubharosa.telangana.gov.in or your local AEO."
+    ],
+    "application_steps": {
+      "en": [
+        "Verify your land record status on the Telangana revenue/agriculture portal (rythubharosa.telangana.gov.in).",
+        "Coordinate with your local Agriculture Extension Officer (AEO) at Rythu Vedika if updates or grievances are needed."
+      ],
+      "hi": [
+        "rythubharosa.telangana.gov.in पर अपने भूमि रिकॉर्ड की स्थिति सत्यापित करें।",
+        "किसी संशोधन या शिकायत के लिए अपने स्थानीय कृषि विस्तार अधिकारी (AEO) से रयतु वेदिका पर संपर्क करें।"
+      ],
+      "te": [
+        "rythubharosa.telangana.gov.in పోర్టల్‌లో మీ భూమి రికార్డు స్థితిని తనిఖీ చేయండి.",
+        "సవరణలు లేదా ఫిర్యాదుల కోసం రైతు వేదికలోని స్థానిక AEO ను సంప్రదించండి."
+      ]
+    },
+    "official_url": "https://rythubharosa.telangana.gov.in/",
+    "source_url": "https://farmerswelfarecommission.telangana.gov.in/schemes",
+    "source_name": "Telangana Agriculture & Farmers Welfare Commission / rythubharosa.telangana.gov.in",
+    "last_verified_date": "2026-12-28",
+    "application_deadline": null,
+    "current_status": "Verify seasonal disbursement & land eligibility rules on official portal.",
+    "verification_status": "verified_official_portal"
+  },
+  {
+    "scheme_id": "tg_rythu_bima",
+    "official_name": "Telangana Rythu Bima (Farmers Group Life Insurance)",
+    "government_level": "telangana",
+    "category": "Crop Insurance",
+    "short_description": {
+      "en": "Telangana state group life insurance scheme providing financial protection to nominees of eligible enrolled farmers.",
+      "hi": "पात्र पंजीकृत किसानों के नामित परिवारजनों को वित्तीय सुरक्षा प्रदान करने वाली तेलंगाना समूह जीवन बीमा योजना।",
+      "te": "నమోదు చేసుకున్న అర్హులైన రైతుల నామినీలకు ఆర్థిక భద్రత అందించే తెలంగాణ రైతు బీమా పథకం."
+    },
+    "main_benefit": {
+      "en": "₹5,00,000 insurance relief to the registered nominee upon natural or accidental death (100% premium paid by Telangana Government).",
+      "hi": "प्राकृतिक या आकस्मिक मृत्यु पर नामित व्यक्ति को ₹5,00,000 की बीमा सहायता (प्रीमियम राज्य सरकार द्वारा)।",
+      "te": "సహజ లేదా ప్రమాదవశాత్తూ మరణం సంభవిస్తే నామినీకి ₹5,00,000 బీమా సహాయం (ప్రీమియం పూర్తిగా ప్రభుత్వమే చెల్లిస్తుంది)."
+    },
+    "eligibility": {
+      "en": [
+        "Bonafide resident farmers/pattadars or RoFR patta holders in Telangana aged 18 to 59 years with updated state land records."
+      ],
+      "hi": [
+        "तेलंगाना के 18 से 59 वर्ष आयु के निवासी पट्टादार/ROFR पट्टाधारक जिनके भूमि रिकॉर्ड अद्यतन हैं।"
+      ],
+      "te": [
+        "18 నుండి 59 ఏళ్ల మధ్య వయస్సు కలిగి, భూమి రికార్డులు అప్‌డేట్ అయిన తెలంగాణ పట్టాదారులు / ROFR పట్టాదారులు."
+      ]
+    },
+    "required_documents": [
+      "Pattadar Passbook (PPB) / RoFR Patta",
+      "Aadhaar card & nominee details",
+      "Please verify exact enrollment/claim documents with your local AEO."
+    ],
+    "application_steps": {
+      "en": [
+        "Enrollment and nominee updates are processed by your local Agriculture Extension Officer (AEO) at Rythu Vedika.",
+        "Confirm your enrollment status annually before the policy renewal cycle with your local agriculture office."
+      ],
+      "hi": [
+        "पंजीकरण और नामित व्यक्ति (नॉमिनी) का अद्यतन स्थानीय कृषि विस्तार अधिकारी (AEO) द्वारा रयतु वेदिका पर किया जाता है।",
+        "पॉलिसी नवीनीकरण से पहले हर वर्ष अपने पंजीकरण की पुष्टि करें।"
+      ],
+      "te": [
+        "నమోదు మరియు నామినీ మార్పులను స్థానిక వ్యవసాయ విస్తరణ అధికారి (AEO) రైతు వేదిక వద్ద నిర్వహిస్తారు.",
+        "ప్రతి సంవత్సరం పాలసీ పునరుద్ధరణకు ముందు మీ నమోదును నిర్ధారించుకోండి."
+      ]
+    },
+    "official_url": "https://farmerswelfarecommission.telangana.gov.in/schemes",
+    "source_url": "https://farmerswelfarecommission.telangana.gov.in/schemes",
+    "source_name": "Telangana Agriculture & Farmers Welfare Commission",
+    "last_verified_date": "2026-12-28",
+    "application_deadline": null,
+    "current_status": "Annual enrollment via local AEO — verify renewal status locally.",
+    "verification_status": "verified_official_portal"
+  }
+]

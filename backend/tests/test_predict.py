@@ -4,6 +4,8 @@ import io
 from pathlib import Path
 from unittest.mock import patch
 
+import cv2
+import numpy as np
 import pytest
 import torch
 from fastapi.testclient import TestClient
@@ -41,9 +43,19 @@ def _make_image_bytes(
     fmt: str = "JPEG",
     mode: str = "RGB",
     color: int | tuple[int, ...] = (60, 140, 60),
+    textured: bool = False,
 ) -> bytes:
     """Create a synthetic in-memory image for unit/API testing (not a real dataset sample)."""
-    img = Image.new(mode, size, color=color)
+    if textured and mode == "RGB" and isinstance(color, tuple) and len(color) == 3:
+        w, h = size
+        arr = np.full((h, w, 3), (180, 175, 160), dtype=np.uint8)
+        rng = np.random.default_rng(42)
+        arr = np.clip(arr.astype(np.int16) + rng.integers(-8, 9, size=arr.shape), 0, 255).astype(np.uint8)
+        cv2.ellipse(arr, (w // 2, h // 2), (max(4, int(w * 0.36)), max(4, int(h * 0.22))), -20, 0, 360, color, -1)
+        cv2.line(arr, (int(w * 0.18), int(h * 0.62)), (int(w * 0.82), int(h * 0.38)), (85, 165, 70), max(1, w // 85))
+        img = Image.fromarray(arr, mode="RGB")
+    else:
+        img = Image.new(mode, size, color=color)
     buf = io.BytesIO()
     if fmt.upper() == "JPEG" and mode != "RGB":
         img = img.convert("RGB")
@@ -100,7 +112,7 @@ def test_singleton_model_loading() -> None:
 
 def test_predict_endpoint_valid_image_response_structure() -> None:
     """POST /api/v1/predict should return APIResponse[PredictionData] with valid scores."""
-    image_bytes = _make_image_bytes(size=(300, 300), fmt="PNG", mode="RGB")
+    image_bytes = _make_image_bytes(size=(300, 300), fmt="PNG", mode="RGB", textured=True)
     response = client.post(
         "/api/v1/predict",
         files={"file": ("synthetic_leaf.png", image_bytes, "image/png")},
@@ -212,7 +224,7 @@ def test_validate_and_load_image_converts_grayscale_to_rgb() -> None:
 
 def test_predict_endpoint_hides_internal_paths_when_checkpoint_missing() -> None:
     """Missing checkpoint should return HTTP 503 without exposing filesystem paths."""
-    image_bytes = _make_image_bytes(size=(128, 128), fmt="JPEG")
+    image_bytes = _make_image_bytes(size=(128, 128), fmt="JPEG", textured=True)
     with patch(
         "app.services.prediction_service.get_classifier",
         side_effect=ModelNotFoundError("secret/internal/path/model.pth"),
